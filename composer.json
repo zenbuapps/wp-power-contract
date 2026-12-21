@@ -30,7 +30,7 @@
 	},
 	"require": {
 		"j7-dev/wp-utils": "^0.3",
-		"j7-dev/wp-plugin-trait": "^0.2.21"
+		"j7-dev/wp-plugin-trait": "^0.2.22"
 	},
 	"autoload-dev": {
 		"psr-4": {
