@@ -42,7 +42,7 @@ final class Plugin {
 				'name'     => 'Powerhouse',
 				'slug'     => 'powerhouse',
 				'source'   => 'https://github.com/zenbuapps/wp-powerhouse/releases/latest/download/powerhouse.zip',
-				'version'  => '3.0.2',
+				'version'  => '3.6.4',
 				'required' => true,
 			],
 		];
