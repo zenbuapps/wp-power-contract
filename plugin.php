@@ -3,7 +3,7 @@
  * Plugin Name:       Power Contract
  * Plugin URI:        https://github.com/zenbuapps/wp-power-contract
  * Description:       WordPress 線上簽合約 & 審批 外掛
- * Version:           0.0.13
+ * Version:           0.0.14
  * Requires at least: 5.7
  * Requires PHP:      8.0
  * Author:            J7
