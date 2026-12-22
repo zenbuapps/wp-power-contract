@@ -29,7 +29,8 @@
 		}
 	},
 	"require": {
-		"j7-dev/wp-plugin-trait": "0.2.10"
+		"j7-dev/wp-utils": "^0.3",
+		"j7-dev/wp-plugin-trait": "^0.2.23"
 	},
 	"autoload-dev": {
 		"psr-4": {
