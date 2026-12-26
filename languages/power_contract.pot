@@ -1,68 +1,62 @@
-# Copyright (C) 2024 J7
+# Copyright (C) 2026 J7
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Power Contract 0.0.6\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/power-contract\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2024-11-28T07:15:44+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.10.0\n"
+"POT-Creation-Date: 2026-12-26T13:42:56+00:00\n"
+"Project-Id-Version: Power Contract 0.0.15\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/power-contract\n"
 "X-Domain: power_contract\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: C:\Users\User\LocalSites\test\app\public\wp-content\plugins\power-contract\plugin.php
+#: plugin.php:3
 msgid "Power Contract"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: C:\Users\User\LocalSites\test\app\public\wp-content\plugins\power-contract\plugin.php
+#: plugin.php:4
 msgid "https://github.com/zenbuapps/wp-power-contract"
 msgstr ""
 
 #. Description of the plugin
-#: C:\Users\User\LocalSites\test\app\public\wp-content\plugins\power-contract\plugin.php
+#: plugin.php:5
 msgid "WordPress 線上簽合約 & 審批 外掛"
 msgstr ""
 
 #. Author of the plugin
-#: C:\Users\User\LocalSites\test\app\public\wp-content\plugins\power-contract\plugin.php
+#: plugin.php:9
 msgid "J7"
 msgstr ""
 
 #. Author URI of the plugin
-#: C:\Users\User\LocalSites\test\app\public\wp-content\plugins\power-contract\plugin.php
+#: plugin.php:10
 msgid "https://github.com/j7-dev"
 msgstr ""
 
 #: inc/classes/Admin/Settings.php:47
 #: inc/classes/Admin/Settings.php:48
-#: release/power-contract/power-contract/inc/classes/Admin/Settings.php:47
-#: release/power-contract/power-contract/inc/classes/Admin/Settings.php:48
 msgid "Settings"
 msgstr ""
 
 #: inc/classes/Admin/setting_tabs.php:10
-#: release/power-contract/power-contract/inc/classes/Admin/setting_tabs.php:10
 msgid "General"
 msgstr ""
 
 #: inc/classes/Admin/setting_tabs.php:15
-#: release/power-contract/power-contract/inc/classes/Admin/setting_tabs.php:15
 msgid "Woocommerce"
 msgstr ""
 
 #: inc/classes/Admin/setting_tabs.php:17
-#: release/power-contract/power-contract/inc/classes/Admin/setting_tabs.php:17
 msgid "Woocommerce is not installed"
 msgstr ""
 
 #: inc/classes/Admin/setting_tabs.php:20
-#: release/power-contract/power-contract/inc/classes/Admin/setting_tabs.php:20
 msgid "Email"
 msgstr ""
 
@@ -71,11 +65,7 @@ msgstr ""
 #: inc/classes/Resources/Contract/Init.php:69
 #: inc/classes/Resources/Contract/Init.php:107
 #: inc/classes/Resources/Contract/Init.php:154
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:48
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:49
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:69
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:107
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:154
+#: inc/classes/Woocommerce/Admin/Orders.php:42
 msgid "Contract"
 msgstr ""
 
@@ -83,24 +73,16 @@ msgstr ""
 #: inc/classes/Resources/Contract/Init.php:51
 #: inc/classes/Resources/ContractTemplate/Init.php:45
 #: inc/classes/Resources/ContractTemplate/Init.php:46
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:50
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:51
-#: release/power-contract/power-contract/inc/classes/Resources/ContractTemplate/Init.php:45
-#: release/power-contract/power-contract/inc/classes/Resources/ContractTemplate/Init.php:46
 msgid "Add new"
 msgstr ""
 
 #: inc/classes/Resources/Contract/Init.php:52
 #: inc/classes/Resources/ContractTemplate/Init.php:47
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:52
-#: release/power-contract/power-contract/inc/classes/Resources/ContractTemplate/Init.php:47
 msgid "Edit"
 msgstr ""
 
 #: inc/classes/Resources/Contract/Init.php:53
 #: inc/classes/Resources/ContractTemplate/Init.php:48
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:53
-#: release/power-contract/power-contract/inc/classes/Resources/ContractTemplate/Init.php:48
 msgid "New"
 msgstr ""
 
@@ -108,178 +90,186 @@ msgstr ""
 #: inc/classes/Resources/Contract/Init.php:55
 #: inc/classes/Resources/ContractTemplate/Init.php:49
 #: inc/classes/Resources/ContractTemplate/Init.php:50
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:54
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:55
-#: release/power-contract/power-contract/inc/classes/Resources/ContractTemplate/Init.php:49
-#: release/power-contract/power-contract/inc/classes/Resources/ContractTemplate/Init.php:50
 msgid "View"
 msgstr ""
 
 #: inc/classes/Resources/Contract/Init.php:56
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:56
 msgid "Search Contract"
 msgstr ""
 
 #: inc/classes/Resources/Contract/Init.php:57
 #: inc/classes/Resources/ContractTemplate/Init.php:52
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:57
-#: release/power-contract/power-contract/inc/classes/Resources/ContractTemplate/Init.php:52
 msgid "Not Found"
 msgstr ""
 
 #: inc/classes/Resources/Contract/Init.php:58
 #: inc/classes/Resources/ContractTemplate/Init.php:53
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:58
-#: release/power-contract/power-contract/inc/classes/Resources/ContractTemplate/Init.php:53
 msgid "Not found in trash"
 msgstr ""
 
 #: inc/classes/Resources/Contract/Init.php:59
 #: inc/classes/Resources/ContractTemplate/Init.php:54
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:59
-#: release/power-contract/power-contract/inc/classes/Resources/ContractTemplate/Init.php:54
 msgid "Parent item"
 msgstr ""
 
 #: inc/classes/Resources/Contract/Init.php:60
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:60
 msgid "All Contracts"
 msgstr ""
 
 #: inc/classes/Resources/Contract/Init.php:61
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:61
 msgid "Contract archives"
 msgstr ""
 
 #: inc/classes/Resources/Contract/Init.php:62
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:62
 msgid "Contract attributes"
 msgstr ""
 
 #: inc/classes/Resources/Contract/Init.php:63
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:63
 msgid "Insert to this Contract"
 msgstr ""
 
 #: inc/classes/Resources/Contract/Init.php:64
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:64
 msgid "Uploaded to this Contract"
 msgstr ""
 
 #: inc/classes/Resources/Contract/Init.php:65
 #: inc/classes/Resources/ContractTemplate/Init.php:60
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:65
-#: release/power-contract/power-contract/inc/classes/Resources/ContractTemplate/Init.php:60
 msgid "Featured image"
 msgstr ""
 
 #: inc/classes/Resources/Contract/Init.php:66
 #: inc/classes/Resources/ContractTemplate/Init.php:61
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:66
-#: release/power-contract/power-contract/inc/classes/Resources/ContractTemplate/Init.php:61
 msgid "Set featured image"
 msgstr ""
 
 #: inc/classes/Resources/Contract/Init.php:67
 #: inc/classes/Resources/ContractTemplate/Init.php:62
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:67
-#: release/power-contract/power-contract/inc/classes/Resources/ContractTemplate/Init.php:62
 msgid "Remove featured image"
 msgstr ""
 
 #: inc/classes/Resources/Contract/Init.php:68
 #: inc/classes/Resources/ContractTemplate/Init.php:63
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:68
-#: release/power-contract/power-contract/inc/classes/Resources/ContractTemplate/Init.php:63
 msgid "Use featured image"
 msgstr ""
 
 #: inc/classes/Resources/Contract/Init.php:70
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:70
 msgid "Filter Contract list"
 msgstr ""
 
 #: inc/classes/Resources/Contract/Init.php:71
 #: inc/classes/Resources/ContractTemplate/Init.php:66
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:71
-#: release/power-contract/power-contract/inc/classes/Resources/ContractTemplate/Init.php:66
 msgid "Filter by date"
 msgstr ""
 
 #: inc/classes/Resources/Contract/Init.php:72
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:72
 msgid "Contract list navigation"
 msgstr ""
 
 #: inc/classes/Resources/Contract/Init.php:73
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:73
 msgid "Contract list"
 msgstr ""
 
 #: inc/classes/Resources/Contract/Init.php:74
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:74
 msgid "Contract published"
 msgstr ""
 
 #: inc/classes/Resources/Contract/Init.php:75
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:75
 msgid "Contract published privately"
 msgstr ""
 
 #: inc/classes/Resources/Contract/Init.php:76
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:76
 msgid "Contract reverted to draft"
 msgstr ""
 
 #: inc/classes/Resources/Contract/Init.php:77
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:77
 msgid "Contract scheduled"
 msgstr ""
 
 #: inc/classes/Resources/Contract/Init.php:78
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:78
 msgid "Contract updated"
 msgstr ""
 
+#: inc/classes/Resources/Contract/Init.php:85
+msgctxt "post status"
+msgid "Approved"
+msgstr ""
+
+#: inc/classes/Resources/Contract/Init.php:90
+#, php-format
+msgid "Approved <span class=\"count\">(%s)</span>"
+msgid_plural "Approved <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/classes/Resources/Contract/Init.php:97
+msgctxt "post status"
+msgid "Rejected"
+msgstr ""
+
+#: inc/classes/Resources/Contract/Init.php:102
+#, php-format
+msgid "Rejected <span class=\"count\">(%s)</span>"
+msgid_plural "Rejected <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
+
 #: inc/classes/Resources/Contract/Init.php:163
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:163
 msgid "Approval"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:295
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:295
+#: inc/classes/Resources/Contract/Init.php:236
+msgid "Reject"
+msgstr ""
+
+#: inc/classes/Resources/Contract/Init.php:237
+msgid "Approve"
+msgstr ""
+
+#: inc/classes/Resources/Contract/Init.php:303
 msgid "name"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:296
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:296
+#: inc/classes/Resources/Contract/Init.php:304
 msgid "Status"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:384
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:384
+#: inc/classes/Resources/Contract/Init.php:306
+msgid "Order ID"
+msgstr ""
+
+#: inc/classes/Resources/Contract/Init.php:333
+msgid "pending"
+msgstr ""
+
+#: inc/classes/Resources/Contract/Init.php:334
+msgid "approved"
+msgstr ""
+
+#: inc/classes/Resources/Contract/Init.php:335
+msgid "rejected"
+msgstr ""
+
+#: inc/classes/Resources/Contract/Init.php:416
 msgid "Change to Pending"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:385
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:385
+#: inc/classes/Resources/Contract/Init.php:417
 msgid "Change to Approved"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:386
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:386
+#: inc/classes/Resources/Contract/Init.php:418
 msgid "Change to Rejected"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:446
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:446
+#: inc/classes/Resources/Contract/Init.php:478
+#, php-format
 msgid "%d contract changed to Pending."
 msgid_plural "%d contracts changed to Pending."
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/classes/Resources/Contract/Init.php:451
-#: release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:451
+#: inc/classes/Resources/Contract/Init.php:483
+#, php-format
 msgid "%d contract changed to Approved."
 msgid_plural "%d contracts changed to Approved."
 msgstr[0] ""
@@ -289,230 +279,212 @@ msgstr[1] ""
 #: inc/classes/Resources/ContractTemplate/Init.php:44
 #: inc/classes/Resources/ContractTemplate/Init.php:64
 #: inc/classes/Resources/ContractTemplate/Init.php:76
-#: release/power-contract/power-contract/inc/classes/Resources/ContractTemplate/Init.php:43
-#: release/power-contract/power-contract/inc/classes/Resources/ContractTemplate/Init.php:44
-#: release/power-contract/power-contract/inc/classes/Resources/ContractTemplate/Init.php:64
-#: release/power-contract/power-contract/inc/classes/Resources/ContractTemplate/Init.php:76
 msgid "Contract Template"
 msgstr ""
 
 #: inc/classes/Resources/ContractTemplate/Init.php:51
-#: release/power-contract/power-contract/inc/classes/Resources/ContractTemplate/Init.php:51
 msgid "Search Contract Template"
 msgstr ""
 
 #: inc/classes/Resources/ContractTemplate/Init.php:55
-#: release/power-contract/power-contract/inc/classes/Resources/ContractTemplate/Init.php:55
 msgid "All Contract Templates"
 msgstr ""
 
 #: inc/classes/Resources/ContractTemplate/Init.php:56
-#: release/power-contract/power-contract/inc/classes/Resources/ContractTemplate/Init.php:56
 msgid "Contract Template archives"
 msgstr ""
 
 #: inc/classes/Resources/ContractTemplate/Init.php:57
-#: release/power-contract/power-contract/inc/classes/Resources/ContractTemplate/Init.php:57
 msgid "Contract Template attributes"
 msgstr ""
 
 #: inc/classes/Resources/ContractTemplate/Init.php:58
-#: release/power-contract/power-contract/inc/classes/Resources/ContractTemplate/Init.php:58
 msgid "Insert to this Contract Template"
 msgstr ""
 
 #: inc/classes/Resources/ContractTemplate/Init.php:59
-#: release/power-contract/power-contract/inc/classes/Resources/ContractTemplate/Init.php:59
 msgid "Uploaded to this Contract Template"
 msgstr ""
 
 #: inc/classes/Resources/ContractTemplate/Init.php:65
-#: release/power-contract/power-contract/inc/classes/Resources/ContractTemplate/Init.php:65
 msgid "Filter Contract Template list"
 msgstr ""
 
 #: inc/classes/Resources/ContractTemplate/Init.php:67
-#: release/power-contract/power-contract/inc/classes/Resources/ContractTemplate/Init.php:67
 msgid "Contract Template list navigation"
 msgstr ""
 
 #: inc/classes/Resources/ContractTemplate/Init.php:68
-#: release/power-contract/power-contract/inc/classes/Resources/ContractTemplate/Init.php:68
 msgid "Contract Template list"
 msgstr ""
 
 #: inc/classes/Resources/ContractTemplate/Init.php:69
-#: release/power-contract/power-contract/inc/classes/Resources/ContractTemplate/Init.php:69
 msgid "Contract Template published"
 msgstr ""
 
 #: inc/classes/Resources/ContractTemplate/Init.php:70
-#: release/power-contract/power-contract/inc/classes/Resources/ContractTemplate/Init.php:70
 msgid "Contract Template published privately"
 msgstr ""
 
 #: inc/classes/Resources/ContractTemplate/Init.php:71
-#: release/power-contract/power-contract/inc/classes/Resources/ContractTemplate/Init.php:71
 msgid "Contract Template reverted to draft"
 msgstr ""
 
 #: inc/classes/Resources/ContractTemplate/Init.php:72
-#: release/power-contract/power-contract/inc/classes/Resources/ContractTemplate/Init.php:72
 msgid "Contract Template scheduled"
 msgstr ""
 
 #: inc/classes/Resources/ContractTemplate/Init.php:73
-#: release/power-contract/power-contract/inc/classes/Resources/ContractTemplate/Init.php:73
 msgid "Contract Template updated"
 msgstr ""
 
 #: inc/classes/Resources/ContractTemplate/Init.php:124
-#: release/power-contract/power-contract/inc/classes/Resources/ContractTemplate/Init.php:124
 msgid "Available Fields"
 msgstr ""
 
 #: inc/classes/Resources/ContractTemplate/Init.php:132
-#: release/power-contract/power-contract/inc/classes/Resources/ContractTemplate/Init.php:132
 msgid "Seal Image"
 msgstr ""
 
-#: inc/classes/Utils/Base.php:34
-#: release/power-contract/power-contract/inc/classes/Utils/Base.php:34
+#: inc/classes/Utils/Base.php:31
 msgid "Contract Template Id"
 msgstr ""
 
-#: inc/classes/Utils/Base.php:35
-#: release/power-contract/power-contract/inc/classes/Utils/Base.php:35
+#: inc/classes/Utils/Base.php:32
 msgid "Signature"
 msgstr ""
 
-#: inc/classes/Utils/Base.php:36
-#: release/power-contract/power-contract/inc/classes/Utils/Base.php:36
+#: inc/classes/Utils/Base.php:33
 msgid "User Name"
 msgstr ""
 
-#: inc/classes/Utils/Base.php:37
-#: release/power-contract/power-contract/inc/classes/Utils/Base.php:37
+#: inc/classes/Utils/Base.php:34
 msgid "Contract Amount"
 msgstr ""
 
-#: inc/classes/Utils/Base.php
-msgid "未驗證的訂單編號"
-msgstr ""
-
-#: inc/classes/Utils/Base.php:38
-#: release/power-contract/power-contract/inc/classes/Utils/Base.php:38
+#: inc/classes/Utils/Base.php:35
 msgid "User Address"
 msgstr ""
 
-#: inc/classes/Utils/Base.php:39
-#: release/power-contract/power-contract/inc/classes/Utils/Base.php:39
+#: inc/classes/Utils/Base.php:36
 msgid "User Identity"
 msgstr ""
 
-#: inc/classes/Utils/Base.php:40
-#: release/power-contract/power-contract/inc/classes/Utils/Base.php:40
+#: inc/classes/Utils/Base.php:37
 msgid "User Phone"
 msgstr ""
 
+#: inc/classes/Utils/Base.php:38
+msgid "未驗證的訂單編號"
+msgstr ""
+
+#: inc/classes/Utils/Base.php:39
 #: inc/classes/Utils/Base.php:41
-#: inc/classes/Utils/Base.php:43
-#: release/power-contract/power-contract/inc/classes/Utils/Base.php:41
-#: release/power-contract/power-contract/inc/classes/Utils/Base.php:43
 msgid "Signed Contract"
 msgstr ""
 
-#: inc/classes/Utils/Base.php:42
-#: release/power-contract/power-contract/inc/classes/Utils/Base.php:42
+#: inc/classes/Utils/Base.php:40
 msgid "Signed At"
 msgstr ""
 
+#: inc/classes/Utils/Base.php:42
+msgid "relation_order_id"
+msgstr ""
+
+#: inc/classes/Utils/Base.php:43
+msgid "customer_name"
+msgstr ""
+
+#: inc/classes/Utils/Base.php:44
+msgid "customer_email"
+msgstr ""
+
+#: inc/classes/Utils/Base.php:45
+msgid "customer_phone"
+msgstr ""
+
+#: inc/classes/Utils/Base.php:46
+msgid "customer_address"
+msgstr ""
+
 #: inc/templates/pages/settings/email.php:19
-#: release/power-contract/power-contract/inc/templates/pages/settings/email.php:19
 msgid "The email recipients to be notified for contract review."
 msgstr ""
 
 #: inc/templates/pages/settings/general.php:18
-#: release/power-contract/power-contract/inc/templates/pages/settings/general.php:18
 msgid "Modal message after signed successfully"
 msgstr ""
 
 #: inc/templates/pages/settings/general.php:27
-#: release/power-contract/power-contract/inc/templates/pages/settings/general.php:27
 msgid "Title"
 msgstr ""
 
 #: inc/templates/pages/settings/general.php:30
-#: release/power-contract/power-contract/inc/templates/pages/settings/general.php:30
 msgid "We've received your contract signature"
 msgstr ""
 
 #: inc/templates/pages/settings/general.php:31
-#: release/power-contract/power-contract/inc/templates/pages/settings/general.php:31
 msgid "Description"
 msgstr ""
 
 #: inc/templates/pages/settings/general.php:34
-#: release/power-contract/power-contract/inc/templates/pages/settings/general.php:34
 msgid "It might take 3~5 days to review, please be patient"
 msgstr ""
 
 #: inc/templates/pages/settings/general.php:35
-#: release/power-contract/power-contract/inc/templates/pages/settings/general.php:35
 msgid "support html, like <br />, <a href='url'>link</a>"
 msgstr ""
 
 #: inc/templates/pages/settings/general.php:42
-#: release/power-contract/power-contract/inc/templates/pages/settings/general.php:42
 msgid "Modal action button"
 msgstr ""
 
 #: inc/templates/pages/settings/general.php:51
-#: release/power-contract/power-contract/inc/templates/pages/settings/general.php:51
 msgid "Button text"
 msgstr ""
 
 #: inc/templates/pages/settings/general.php:54
-#: release/power-contract/power-contract/inc/templates/pages/settings/general.php:54
 msgid "ex: Continue Checkout"
 msgstr ""
 
 #: inc/templates/pages/settings/general.php:55
-#: release/power-contract/power-contract/inc/templates/pages/settings/general.php:55
 msgid "Leave blank to hide button, or if you want user to sign contract before checkout, you can type 'Continue Checkout'"
 msgstr ""
 
 #: inc/templates/pages/settings/general.php:56
-#: release/power-contract/power-contract/inc/templates/pages/settings/general.php:56
 msgid "Button link"
 msgstr ""
 
 #: inc/templates/pages/settings/general.php:59
-#: release/power-contract/power-contract/inc/templates/pages/settings/general.php:59
+#, php-format
 msgid "ex: %s"
 msgstr ""
 
 #: inc/templates/pages/settings/general.php:60
-#: release/power-contract/power-contract/inc/templates/pages/settings/general.php:60
+#, php-format
 msgid "If you want user to sign contract before checkout, you can type '%s'"
 msgstr ""
 
 #: inc/templates/pages/settings/index.php:12
-#: release/power-contract/power-contract/inc/templates/pages/settings/index.php:12
 msgid "Contract Template Settings"
 msgstr ""
 
-#: inc/templates/pages/settings/woocommerce.php:24
-#: release/power-contract/power-contract/inc/templates/pages/settings/woocommerce.php:24
+#: inc/templates/pages/settings/woocommerce.php:27
 msgid "Display order information automatically"
 msgstr ""
 
-#: inc/templates/pages/settings/woocommerce.php:27
-#: release/power-contract/power-contract/inc/templates/pages/settings/woocommerce.php:27
-msgid "Display Contract before checkout 開發中..."
+#: inc/templates/pages/settings/woocommerce.php:30
+msgid "Display Contract before checkout"
 msgstr ""
 
-#: inc/templates/pages/settings/woocommerce.php:30
-#: release/power-contract/power-contract/inc/templates/pages/settings/woocommerce.php:30
-msgid "Display Contract after checkout, before thank you page 開發中..."
+#: inc/templates/pages/settings/woocommerce.php:33
+msgid "Display Contract after checkout, before thank you page"
+msgstr ""
+
+#: inc/templates/pages/settings/woocommerce.php:69
+msgid "Choose contract template"
+msgstr ""
+
+#: inc/templates/pages/settings/woocommerce.php:71
+msgid "You can override the value by add filter `power_contract_chosen_contract_template` "
 msgstr ""

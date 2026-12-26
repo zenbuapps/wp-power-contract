@@ -39,6 +39,11 @@ abstract class Base {
 			'signed_contract' =>  __('Signed Contract', 'power_contract'),
 			'signed_at' =>  __('Signed At', 'power_contract'),
 			'screenshot_url' =>  __('Signed Contract', 'power_contract'),
+			'relation_order_id' =>  __('relation_order_id', 'power_contract'),
+			'customer_name' =>  __('customer_name', 'power_contract'),
+			'customer_email' =>  __('customer_email', 'power_contract'),
+			'customer_phone' =>  __('customer_phone', 'power_contract'),
+			'customer_address' =>  __('customer_address', 'power_contract'),
 			default => $key,
 		};
 	}

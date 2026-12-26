@@ -68,6 +68,7 @@ module.exports = {
 	allowedItems: [
 		'inc',
 		'js/dist',
+		'languages',
 		'composer.json',
 		'composer.lock',
 		'index.php',
