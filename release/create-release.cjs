@@ -37,6 +37,12 @@ function recursiveCopy(srcDir, destDir, includes) {
   const items = fs.readdirSync(srcDir)
 
   items.forEach((item) => {
+    // Loco Translate 等工具產生的備份檔（結尾為 ~）不放進發佈檔
+
+    if (item.endsWith('~')) {
+      return
+    }
+
     // Construct the full source and destination paths
 
     const srcPath = path.join(srcDir, item)

@@ -1,194 +1,488 @@
-# Copyright (C) 2024 JerryLiu
+# Copyright (C) 2026 J7
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Power Contract 0.0.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/power-contract\n"
-"Last-Translator: \n"
-"Language-Team: 繁體中文\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2024-11-19T06:41:39+00:00\n"
-"PO-Revision-Date: 2024-11-21 03:32+0000\n"
-"X-Generator: Loco https://localise.biz/\n"
-"X-Domain: power_contract\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: 繁體中文\n"
 "Language: zh_TW\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Loco-Version: 2.6.11; wp-6.7"
+"Last-Translator: \n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-26T13:42:56+00:00\n"
+"POT-Creation-Date: 2026-12-26T13:42:56+00:00\n"
+"Project-Id-Version: Power Contract 0.0.15\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/power-contract\n"
+"X-Domain: power_contract\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/inc/classes/Resources/Contract/Init.php:300
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:300
-msgid "%d contract changed to Approved."
-msgid_plural "%d contracts changed to Approved."
-msgstr[0] ""
+#. Plugin Name of the plugin
+#: plugin.php:3
+msgid "Power Contract"
+msgstr "Power Contract"
 
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/inc/classes/Resources/Contract/Init.php:295
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:295
-msgid "%d contract changed to Pending."
-msgid_plural "%d contracts changed to Pending."
-msgstr[0] ""
-
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/inc/classes/Resources/ContractTemplate/Init.php:123
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/release/power-contract/power-contract/inc/classes/Resources/ContractTemplate/Init.php:123
-msgid "Available Fields"
-msgstr ""
-
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/inc/templates/pages/settings/index.php:61
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/release/power-contract/power-contract/inc/templates/pages/settings/index.php:61
-msgid "Button link"
-msgstr ""
-
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/inc/templates/pages/settings/index.php:57
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/release/power-contract/power-contract/inc/templates/pages/settings/index.php:57
-msgid "Button text"
-msgstr ""
-
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/inc/classes/Resources/Contract/Init.php:247
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:247
-msgid "Change to Approved"
-msgstr ""
-
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/inc/classes/Resources/Contract/Init.php:246
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:246
-msgid "Change to Pending"
-msgstr ""
-
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/inc/classes/Resources/Contract/Init.php:139
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:139
-msgid "Contract"
-msgstr ""
-
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/inc/classes/Utils/Base.php:36
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/release/power-contract/power-contract/inc/classes/Utils/Base.php:36
-msgid "Contract Amount"
-msgstr ""
-
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/inc/classes/Utils/Base.php:33
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/release/power-contract/power-contract/inc/classes/Utils/Base.php:33
-msgid "Contract Template Id"
-msgstr ""
-
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/inc/templates/pages/settings/index.php:37
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/release/power-contract/power-contract/inc/templates/pages/settings/index.php:37
-msgid "Description"
-msgstr ""
-
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/inc/templates/pages/settings/index.php:64
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/release/power-contract/power-contract/inc/templates/pages/settings/index.php:64
-msgid "ex: https://www.google.com"
-msgstr ""
-
-#. Author URI of the plugin
-msgid "https://github.com/j7-dev"
-msgstr ""
-
-#. URI of the plugin
+#. Plugin URI of the plugin
+#: plugin.php:4
 msgid "https://github.com/zenbuapps/wp-power-contract"
-msgstr ""
+msgstr "https://github.com/zenbuapps/wp-power-contract"
 
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/inc/templates/pages/settings/index.php:40
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/release/power-contract/power-contract/inc/templates/pages/settings/index.php:40
-msgid "It might take 3~5 days to review, please be patient"
-msgstr ""
+#. Description of the plugin
+#: plugin.php:5
+msgid "WordPress 線上簽合約 & 審批 外掛"
+msgstr "WordPress 線上簽合約 & 審批 外掛"
 
 #. Author of the plugin
+#: plugin.php:9
 msgid "J7"
-msgstr ""
+msgstr "J7"
 
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/inc/templates/pages/settings/index.php:60
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/release/power-contract/power-contract/inc/templates/pages/settings/index.php:60
-msgid "leave blank to hide button"
-msgstr ""
+#. Author URI of the plugin
+#: plugin.php:10
+msgid "https://github.com/j7-dev"
+msgstr "https://github.com/j7-dev"
 
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/inc/templates/pages/settings/index.php:48
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/release/power-contract/power-contract/inc/templates/pages/settings/index.php:48
-msgid "Modal action button"
-msgstr ""
-
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/inc/templates/pages/settings/index.php:24
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/release/power-contract/power-contract/inc/templates/pages/settings/index.php:24
-msgid "Modal message after signed successfully"
-msgstr ""
-
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/inc/classes/Resources/Contract/Init.php:193
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:193
-msgid "name"
-msgstr ""
-
-#. Name of the plugin
-msgid "Power Contract"
-msgstr ""
-
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/inc/classes/Resources/ContractTemplate/Init.php:131
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/release/power-contract/power-contract/inc/classes/Resources/ContractTemplate/Init.php:131
-msgid "Seal Image"
-msgstr ""
-
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/inc/classes/Admin/Settings.php:40
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/inc/classes/Admin/Settings.php:41
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/release/power-contract/power-contract/inc/classes/Admin/Settings.php:40
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/release/power-contract/power-contract/inc/classes/Admin/Settings.php:41
+#: inc/classes/Admin/Settings.php:47
+#: inc/classes/Admin/Settings.php:48
 msgid "Settings"
 msgstr "設定"
 
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/inc/classes/Utils/Base.php:34
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/release/power-contract/power-contract/inc/classes/Utils/Base.php:34
-msgid "Signature"
-msgstr ""
+#: inc/classes/Admin/setting_tabs.php:10
+msgid "General"
+msgstr "一般"
 
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/inc/classes/Utils/Base.php:41
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/release/power-contract/power-contract/inc/classes/Utils/Base.php:41
-msgid "Signed At"
-msgstr ""
+#: inc/classes/Admin/setting_tabs.php:15
+msgid "Woocommerce"
+msgstr "WooCommerce"
 
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/inc/classes/Utils/Base.php:40
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/inc/classes/Utils/Base.php:42
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/release/power-contract/power-contract/inc/classes/Utils/Base.php:40
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/release/power-contract/power-contract/inc/classes/Utils/Base.php:42
-msgid "Signed Contract"
-msgstr ""
+#: inc/classes/Admin/setting_tabs.php:17
+msgid "Woocommerce is not installed"
+msgstr "尚未安裝 WooCommerce"
 
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/inc/classes/Resources/Contract/Init.php:194
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:194
+#: inc/classes/Admin/setting_tabs.php:20
+msgid "Email"
+msgstr "Email"
+
+#: inc/classes/Resources/Contract/Init.php:48
+#: inc/classes/Resources/Contract/Init.php:49
+#: inc/classes/Resources/Contract/Init.php:69
+#: inc/classes/Resources/Contract/Init.php:107
+#: inc/classes/Resources/Contract/Init.php:154
+#: inc/classes/Woocommerce/Admin/Orders.php:42
+msgid "Contract"
+msgstr "合約"
+
+#: inc/classes/Resources/Contract/Init.php:50
+#: inc/classes/Resources/Contract/Init.php:51
+#: inc/classes/Resources/ContractTemplate/Init.php:45
+#: inc/classes/Resources/ContractTemplate/Init.php:46
+msgid "Add new"
+msgstr "新增"
+
+#: inc/classes/Resources/Contract/Init.php:52
+#: inc/classes/Resources/ContractTemplate/Init.php:47
+msgid "Edit"
+msgstr "編輯"
+
+#: inc/classes/Resources/Contract/Init.php:53
+#: inc/classes/Resources/ContractTemplate/Init.php:48
+msgid "New"
+msgstr "新增"
+
+#: inc/classes/Resources/Contract/Init.php:54
+#: inc/classes/Resources/Contract/Init.php:55
+#: inc/classes/Resources/ContractTemplate/Init.php:49
+#: inc/classes/Resources/ContractTemplate/Init.php:50
+msgid "View"
+msgstr "檢視"
+
+#: inc/classes/Resources/Contract/Init.php:56
+msgid "Search Contract"
+msgstr "搜尋合約"
+
+#: inc/classes/Resources/Contract/Init.php:57
+#: inc/classes/Resources/ContractTemplate/Init.php:52
+msgid "Not Found"
+msgstr "找不到合約"
+
+#: inc/classes/Resources/Contract/Init.php:58
+#: inc/classes/Resources/ContractTemplate/Init.php:53
+msgid "Not found in trash"
+msgstr "回收桶中沒有資料"
+
+#: inc/classes/Resources/Contract/Init.php:59
+#: inc/classes/Resources/ContractTemplate/Init.php:54
+msgid "Parent item"
+msgstr "上層項目"
+
+#: inc/classes/Resources/Contract/Init.php:60
+msgid "All Contracts"
+msgstr "所有合約"
+
+#: inc/classes/Resources/Contract/Init.php:61
+msgid "Contract archives"
+msgstr "合約彙整"
+
+#: inc/classes/Resources/Contract/Init.php:62
+msgid "Contract attributes"
+msgstr "合約屬性"
+
+#: inc/classes/Resources/Contract/Init.php:63
+msgid "Insert to this Contract"
+msgstr "插入至這份合約"
+
+#: inc/classes/Resources/Contract/Init.php:64
+msgid "Uploaded to this Contract"
+msgstr "已上傳至這份合約"
+
+#: inc/classes/Resources/Contract/Init.php:65
+#: inc/classes/Resources/ContractTemplate/Init.php:60
+msgid "Featured image"
+msgstr "精選圖片"
+
+#: inc/classes/Resources/Contract/Init.php:66
+#: inc/classes/Resources/ContractTemplate/Init.php:61
+msgid "Set featured image"
+msgstr "設定精選圖片"
+
+#: inc/classes/Resources/Contract/Init.php:67
+#: inc/classes/Resources/ContractTemplate/Init.php:62
+msgid "Remove featured image"
+msgstr "移除精選圖片"
+
+#: inc/classes/Resources/Contract/Init.php:68
+#: inc/classes/Resources/ContractTemplate/Init.php:63
+msgid "Use featured image"
+msgstr "使用精選圖片"
+
+#: inc/classes/Resources/Contract/Init.php:70
+msgid "Filter Contract list"
+msgstr "篩選合約列表"
+
+#: inc/classes/Resources/Contract/Init.php:71
+#: inc/classes/Resources/ContractTemplate/Init.php:66
+msgid "Filter by date"
+msgstr "依日期篩選"
+
+#: inc/classes/Resources/Contract/Init.php:72
+msgid "Contract list navigation"
+msgstr "合約列表導覽"
+
+#: inc/classes/Resources/Contract/Init.php:73
+msgid "Contract list"
+msgstr "合約列表"
+
+#: inc/classes/Resources/Contract/Init.php:74
+msgid "Contract published"
+msgstr "合約已發佈"
+
+#: inc/classes/Resources/Contract/Init.php:75
+msgid "Contract published privately"
+msgstr "合約已私密發佈"
+
+#: inc/classes/Resources/Contract/Init.php:76
+msgid "Contract reverted to draft"
+msgstr "合約已還原為草稿"
+
+#: inc/classes/Resources/Contract/Init.php:77
+msgid "Contract scheduled"
+msgstr "合約已排程"
+
+#: inc/classes/Resources/Contract/Init.php:78
+msgid "Contract updated"
+msgstr "合約已更新"
+
+#: inc/classes/Resources/Contract/Init.php:85
+msgctxt "post status"
+msgid "Approved"
+msgstr "已審核"
+
+#: inc/classes/Resources/Contract/Init.php:90
+#, php-format
+msgid "Approved <span class=\"count\">(%s)</span>"
+msgid_plural "Approved <span class=\"count\">(%s)</span>"
+msgstr[0] "已審核 <span class=\"count\">(%s)</span>"
+
+#: inc/classes/Resources/Contract/Init.php:97
+msgctxt "post status"
+msgid "Rejected"
+msgstr "已拒絕"
+
+#: inc/classes/Resources/Contract/Init.php:102
+#, php-format
+msgid "Rejected <span class=\"count\">(%s)</span>"
+msgid_plural "Rejected <span class=\"count\">(%s)</span>"
+msgstr[0] "已拒絕 <span class=\"count\">(%s)</span>"
+
+#: inc/classes/Resources/Contract/Init.php:163
+msgid "Approval"
+msgstr "審核"
+
+#: inc/classes/Resources/Contract/Init.php:236
+msgid "Reject"
+msgstr "拒絕"
+
+#: inc/classes/Resources/Contract/Init.php:237
+msgid "Approve"
+msgstr "核准"
+
+#: inc/classes/Resources/Contract/Init.php:303
+msgid "name"
+msgstr "姓名"
+
+#: inc/classes/Resources/Contract/Init.php:304
 msgid "Status"
-msgstr ""
+msgstr "狀態"
 
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/inc/templates/pages/settings/index.php:41
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/release/power-contract/power-contract/inc/templates/pages/settings/index.php:41
-msgid "support html, like <br />, <a href='url'>link</a>"
-msgstr ""
+#: inc/classes/Resources/Contract/Init.php:306
+msgid "Order ID"
+msgstr "訂單編號"
 
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/inc/templates/pages/settings/index.php:33
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/release/power-contract/power-contract/inc/templates/pages/settings/index.php:33
-msgid "Title"
-msgstr ""
+#: inc/classes/Resources/Contract/Init.php:333
+msgid "pending"
+msgstr "審核中"
 
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/inc/classes/Utils/Base.php:37
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/release/power-contract/power-contract/inc/classes/Utils/Base.php:37
+#: inc/classes/Resources/Contract/Init.php:334
+msgid "approved"
+msgstr "已審核"
+
+#: inc/classes/Resources/Contract/Init.php:335
+msgid "rejected"
+msgstr "已拒絕"
+
+#: inc/classes/Resources/Contract/Init.php:416
+msgid "Change to Pending"
+msgstr "改為審核中"
+
+#: inc/classes/Resources/Contract/Init.php:417
+msgid "Change to Approved"
+msgstr "改為已審核"
+
+#: inc/classes/Resources/Contract/Init.php:418
+msgid "Change to Rejected"
+msgstr "改為已拒絕"
+
+#: inc/classes/Resources/Contract/Init.php:478
+#, php-format
+msgid "%d contract changed to Pending."
+msgid_plural "%d contracts changed to Pending."
+msgstr[0] "已將 %d 份合約改為審核中。"
+
+#: inc/classes/Resources/Contract/Init.php:483
+#, php-format
+msgid "%d contract changed to Approved."
+msgid_plural "%d contracts changed to Approved."
+msgstr[0] "已將 %d 份合約改為已審核。"
+
+#: inc/classes/Resources/ContractTemplate/Init.php:43
+#: inc/classes/Resources/ContractTemplate/Init.php:44
+#: inc/classes/Resources/ContractTemplate/Init.php:64
+#: inc/classes/Resources/ContractTemplate/Init.php:76
+msgid "Contract Template"
+msgstr "合約模板"
+
+#: inc/classes/Resources/ContractTemplate/Init.php:51
+msgid "Search Contract Template"
+msgstr "搜尋合約模板"
+
+#: inc/classes/Resources/ContractTemplate/Init.php:55
+msgid "All Contract Templates"
+msgstr "所有合約模板"
+
+#: inc/classes/Resources/ContractTemplate/Init.php:56
+msgid "Contract Template archives"
+msgstr "合約模板彙整"
+
+#: inc/classes/Resources/ContractTemplate/Init.php:57
+msgid "Contract Template attributes"
+msgstr "合約模板屬性"
+
+#: inc/classes/Resources/ContractTemplate/Init.php:58
+msgid "Insert to this Contract Template"
+msgstr "插入至這個合約模板"
+
+#: inc/classes/Resources/ContractTemplate/Init.php:59
+msgid "Uploaded to this Contract Template"
+msgstr "已上傳至這個合約模板"
+
+#: inc/classes/Resources/ContractTemplate/Init.php:65
+msgid "Filter Contract Template list"
+msgstr "篩選合約模板列表"
+
+#: inc/classes/Resources/ContractTemplate/Init.php:67
+msgid "Contract Template list navigation"
+msgstr "合約模板列表導覽"
+
+#: inc/classes/Resources/ContractTemplate/Init.php:68
+msgid "Contract Template list"
+msgstr "合約模板列表"
+
+#: inc/classes/Resources/ContractTemplate/Init.php:69
+msgid "Contract Template published"
+msgstr "合約模板已發佈"
+
+#: inc/classes/Resources/ContractTemplate/Init.php:70
+msgid "Contract Template published privately"
+msgstr "合約模板已私密發佈"
+
+#: inc/classes/Resources/ContractTemplate/Init.php:71
+msgid "Contract Template reverted to draft"
+msgstr "合約模板已還原為草稿"
+
+#: inc/classes/Resources/ContractTemplate/Init.php:72
+msgid "Contract Template scheduled"
+msgstr "合約模板已排程"
+
+#: inc/classes/Resources/ContractTemplate/Init.php:73
+msgid "Contract Template updated"
+msgstr "合約模板已更新"
+
+#: inc/classes/Resources/ContractTemplate/Init.php:124
+msgid "Available Fields"
+msgstr "可用欄位"
+
+#: inc/classes/Resources/ContractTemplate/Init.php:132
+msgid "Seal Image"
+msgstr "公司章圖片"
+
+#: inc/classes/Utils/Base.php:31
+msgid "Contract Template Id"
+msgstr "合約模板 ID"
+
+#: inc/classes/Utils/Base.php:32
+msgid "Signature"
+msgstr "簽名"
+
+#: inc/classes/Utils/Base.php:33
+msgid "User Name"
+msgstr "用戶姓名"
+
+#: inc/classes/Utils/Base.php:34
+msgid "Contract Amount"
+msgstr "合約金額"
+
+#: inc/classes/Utils/Base.php:35
 msgid "User Address"
 msgstr "用戶地址"
 
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/inc/classes/Utils/Base.php:38
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/release/power-contract/power-contract/inc/classes/Utils/Base.php:38
+#: inc/classes/Utils/Base.php:36
 msgid "User Identity"
 msgstr "用戶身分證字號"
 
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/inc/classes/Utils/Base.php:35
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/release/power-contract/power-contract/inc/classes/Utils/Base.php:35
-msgid "User Name"
-msgstr ""
-
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/inc/classes/Utils/Base.php:39
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/release/power-contract/power-contract/inc/classes/Utils/Base.php:39
+#: inc/classes/Utils/Base.php:37
 msgid "User Phone"
-msgstr ""
+msgstr "用戶手機"
 
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/inc/templates/pages/settings/index.php:36
-#: ../../../../../../test/app/public/wp-content/plugins/power-contract/release/power-contract/power-contract/inc/templates/pages/settings/index.php:36
+#: inc/classes/Utils/Base.php:38
+msgid "未驗證的訂單編號"
+msgstr "未驗證的訂單編號"
+
+#: inc/classes/Utils/Base.php:39
+#: inc/classes/Utils/Base.php:41
+msgid "Signed Contract"
+msgstr "已簽署的合約"
+
+#: inc/classes/Utils/Base.php:40
+msgid "Signed At"
+msgstr "簽署時間"
+
+#: inc/classes/Utils/Base.php:42
+msgid "relation_order_id"
+msgstr "關聯訂單"
+
+#: inc/classes/Utils/Base.php:43
+msgid "customer_name"
+msgstr "客戶姓名"
+
+#: inc/classes/Utils/Base.php:44
+msgid "customer_email"
+msgstr "客戶 Email"
+
+#: inc/classes/Utils/Base.php:45
+msgid "customer_phone"
+msgstr "客戶電話"
+
+#: inc/classes/Utils/Base.php:46
+msgid "customer_address"
+msgstr "客戶地址"
+
+#: inc/templates/pages/settings/email.php:19
+msgid "The email recipients to be notified for contract review."
+msgstr "有新合約待審核時，要通知的管理者 email"
+
+#: inc/templates/pages/settings/general.php:18
+msgid "Modal message after signed successfully"
+msgstr "簽署成功後的彈窗訊息"
+
+#: inc/templates/pages/settings/general.php:27
+msgid "Title"
+msgstr "標題"
+
+#: inc/templates/pages/settings/general.php:30
 msgid "We've received your contract signature"
-msgstr ""
+msgstr "我們已收到您簽署的合約"
 
-#. Description of the plugin
-msgid "WordPress 線上簽合約 & 審批 外掛"
-msgstr ""
+#: inc/templates/pages/settings/general.php:31
+msgid "Description"
+msgstr "說明"
+
+#: inc/templates/pages/settings/general.php:34
+msgid "It might take 3~5 days to review, please be patient"
+msgstr "審核約需 3～5 天，請耐心等候"
+
+#: inc/templates/pages/settings/general.php:35
+msgid "support html, like <br />, <a href='url'>link</a>"
+msgstr "支援 HTML，例如 <br />、<a href='url'>連結</a>"
+
+#: inc/templates/pages/settings/general.php:42
+msgid "Modal action button"
+msgstr "彈窗按鈕"
+
+#: inc/templates/pages/settings/general.php:51
+msgid "Button text"
+msgstr "按鈕文字"
+
+#: inc/templates/pages/settings/general.php:54
+msgid "ex: Continue Checkout"
+msgstr "例如：繼續結帳"
+
+#: inc/templates/pages/settings/general.php:55
+msgid "Leave blank to hide button, or if you want user to sign contract before checkout, you can type 'Continue Checkout'"
+msgstr "留空會隱藏按鈕；如果要讓用戶在結帳前簽約，可以填「繼續結帳」"
+
+#: inc/templates/pages/settings/general.php:56
+msgid "Button link"
+msgstr "按鈕連結"
+
+#: inc/templates/pages/settings/general.php:59
+#, php-format
+msgid "ex: %s"
+msgstr "例如：%s"
+
+#: inc/templates/pages/settings/general.php:60
+#, php-format
+msgid "If you want user to sign contract before checkout, you can type '%s'"
+msgstr "如果要讓用戶在結帳前簽約，可以填「%s」"
+
+#: inc/templates/pages/settings/index.php:12
+msgid "Contract Template Settings"
+msgstr "合約模板設定"
+
+#: inc/templates/pages/settings/woocommerce.php:27
+msgid "Display order information automatically"
+msgstr "自動帶入訂單資料"
+
+#: inc/templates/pages/settings/woocommerce.php:30
+msgid "Display Contract before checkout"
+msgstr "結帳前顯示合約"
+
+#: inc/templates/pages/settings/woocommerce.php:33
+msgid "Display Contract after checkout, before thank you page"
+msgstr "結帳後、感謝頁前顯示合約"
+
+#: inc/templates/pages/settings/woocommerce.php:69
+msgid "Choose contract template"
+msgstr "選擇合約模板"
+
+#: inc/templates/pages/settings/woocommerce.php:71
+msgid "You can override the value by add filter `power_contract_chosen_contract_template` "
+msgstr "可以用 filter `power_contract_chosen_contract_template` 覆寫這個值"

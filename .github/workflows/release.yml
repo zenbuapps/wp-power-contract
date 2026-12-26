@@ -120,6 +120,7 @@ jobs:
             --exclude='composer.lock' \
             --exclude='js/src' \
             --exclude='*.zip' \
+            --exclude='*~' \
             ./ "$STAGE_DIR/"
 
           # 進入 /tmp 建立 zip（zip 根目錄為 plugin slug）
