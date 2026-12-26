@@ -35,6 +35,27 @@ abstract class Utils {
 
 		$contracts = \get_posts( $args );
 
-		return $contracts;
+		return self::filter_by_order_id( $contracts, $order_id );
+	}
+
+	/**
+	 * 只留下確實關聯到訂單的合約
+	 * 資料庫比對 meta_key 時不分大小寫與重音，名稱相近的表單欄位也會被查出來，所以要再精確比對一次
+	 *
+	 * @template T of \WP_Post|int
+	 * @param array<T> $contracts 合約
+	 * @param int      $order_id 訂單 ID
+	 * @return array<T>
+	 */
+	public static function filter_by_order_id( array $contracts, int $order_id ): array {
+		return \array_values(
+			\array_filter(
+				$contracts,
+				static function ( $contract ) use ( $order_id ): bool {
+					$contract_id = (int) ( \is_object( $contract ) ? $contract->ID : $contract );
+					return (string) $order_id === (string) \get_post_meta( $contract_id, '_order_id', true );
+				}
+			)
+		);
 	}
 }

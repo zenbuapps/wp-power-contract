@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace J7\PowerContract\Woocommerce\FrontEnd;
 
 use J7\PowerContract\Admin\SettingsDTO;
+use J7\PowerContract\Utils\OrderAccess;
 
 if (class_exists('J7\PowerContract\Woocommerce\FrontEnd\Checkout')) {
 	return;
@@ -93,17 +94,8 @@ final class Checkout {
 			return $url;
 		}
 
-		// 重導向資料紀錄在 url
-		$url = \add_query_arg(
-				[
-					'redirect' => 'thankyou',
-					'order_id' => $order->get_id(),
-				],
-				\get_permalink($chosen_contract_template)
-				);
-
-		// 重導向到合約頁面
-		return $url;
+		// 重導向到合約頁面，重導向資料紀錄在 url
+		return OrderAccess::get_signing_url( $chosen_contract_template, $order );
 	}
 
 	/**

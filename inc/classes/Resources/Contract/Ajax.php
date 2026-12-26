@@ -8,6 +8,7 @@ declare(strict_types=1);
 namespace J7\PowerContract\Resources\Contract;
 
 use J7\PowerContract\Plugin;
+use J7\PowerContract\Utils\OrderAccess;
 use J7\WpUtils\Classes\WP;
 use J7\WpUtils\Classes\General;
 
@@ -60,6 +61,16 @@ final class Ajax {
 			);
 		}
 
+		// 只有訂單本人或管理者能把合約關聯到訂單。其他情況仍可簽約，編號另外記下來讓管理者自行核對
+		$requested_order_id = \absint( \is_scalar( $post_data['_order_id'] ?? '' ) ? ( $post_data['_order_id'] ?? '' ) : '' );
+		$order              = OrderAccess::get_accessible_order( $requested_order_id, $post_data['_order_key'] ?? null );
+		unset( $post_data['_order_id'], $post_data['_order_key'], $post_data['_unverified_order_id'] );
+		if ( $order ) {
+			$post_data['_order_id'] = $order->get_id();
+		} elseif ( $requested_order_id ) {
+			$post_data['_unverified_order_id'] = $requested_order_id;
+		}
+
 		$user_id   = \get_current_user_id();
 		$user_name = $post_data['user_name'] ?? '未填寫姓名';
 
@@ -70,6 +81,9 @@ final class Ajax {
 			'data' => $data,
 			'meta_data' => $meta_data
 		] = WP::separator($post_data, 'post');
+
+		// 這是公開表單，狀態、作者、文章 ID 等欄位由伺服器決定，不接受表單指定
+		$data = \array_intersect_key( $data, \array_flip( [ 'post_title', 'post_content', 'post_excerpt' ] ) );
 
 		$contract_template_name      = \get_the_title( $meta_data['contract_template_id'] );
 		$meta_data['screenshot_url'] = $img_info['url'];
@@ -98,6 +112,16 @@ final class Ajax {
 		$redirect     = $args['meta_input']['_redirect'] ?? null;
 		$redirect_url = self::get_redirect_url($order_id, $redirect);
 
+		// 訂單未通過驗證時導向通用感謝頁，不論訂單是否存在結果都相同
+		if ( ! $order && $requested_order_id && 'thankyou' === $redirect && \function_exists( 'wc_get_endpoint_url' ) ) {
+			$redirect_url = \add_query_arg(
+				[
+					'is_signed' => 'yes',
+				],
+				\wc_get_endpoint_url( 'order-received', (string) $requested_order_id, \wc_get_checkout_url() )
+				);
+		}
+
 		\wp_send_json_success(
 			[
 				'code'         => 'sign_success',
@@ -116,6 +140,10 @@ final class Ajax {
 	 * @return string
 	 */
 	public static function get_redirect_url( ?int $order_id, ?string $redirect ): string {
+		if ( ! \function_exists( 'wc_get_order' ) ) {
+			return '';
+		}
+
 		$order = $order_id ? \wc_get_order( $order_id ) : null;
 		if ($order ) {
 			$order->update_meta_data( 'is_signed', 'yes' );

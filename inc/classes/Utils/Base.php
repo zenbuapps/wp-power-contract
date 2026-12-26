@@ -35,6 +35,7 @@ abstract class Base {
 			'user_address' =>  __('User Address', 'power_contract'),
 			'user_identity' =>  __('User Identity', 'power_contract'),
 			'user_phone' =>  __('User Phone', 'power_contract'),
+			'_unverified_order_id' =>  __('未驗證的訂單編號', 'power_contract'),
 			'signed_contract' =>  __('Signed Contract', 'power_contract'),
 			'signed_at' =>  __('Signed At', 'power_contract'),
 			'screenshot_url' =>  __('Signed Contract', 'power_contract'),
@@ -70,12 +71,7 @@ abstract class Base {
 		}
 
 		// 如果 order_id 有值，就從 order 取得 full address
-		$order_id = $_GET['order_id'] ?? null; // phpcs:ignore
-		if (!$order_id) {
-			return $full_address;
-		}
-
-		$order = \wc_get_order($order_id);
+		$order = OrderAccess::get_order_from_url();
 		if (!$order) {
 			return $full_address;
 		}
