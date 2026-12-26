@@ -60,6 +60,11 @@ final class Shortcodes {
 			'label'       => '手機號碼輸入框',
 			'description' => '可輸入 <code>name</code>, <code>width</code>, <code>placeholder</code>, <code>style</code>, <code>class</code>, <code>id</code> 屬性來指定欄位名稱、寬度、placeholder css 樣式、css 類別、與 id',
 		],
+		'user_email' => [
+			'shortcode'   => '[pct_input name="user_email" type="email"]',
+			'label'       => 'Email 輸入框',
+			'description' => '沒有登入也沒有訂單的客人，會用這個欄位填寫的 email 寄送合約通知信',
+		],
 		'contract_amount' => [
 			'shortcode'   => '[pct_input name="contract_amount"]',
 			'label'       => '合約金額輸入框',
@@ -323,7 +328,7 @@ final class Shortcodes {
 		}
 
 		$order_id = $_GET['order_id'] ?? null; // phpcs:ignore
-		if (!$order_id) {
+		if (!$order_id || !\function_exists('wc_get_order')) {
 			return $args;
 		}
 

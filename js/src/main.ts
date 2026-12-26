@@ -135,8 +135,13 @@ declare const signature_pad_custom_data: {
 						const orderId = urlParams.get('order_id')
 						const redirect = urlParams.get('redirect')
 
+						const orderKey = urlParams.get('key')
+
 						if (orderId) {
 							formData.append('_order_id', orderId)
+							if (orderKey) {
+								formData.append('_order_key', orderKey)
+							}
 						}
 						if (redirect) {
 							formData.append('_redirect', redirect)

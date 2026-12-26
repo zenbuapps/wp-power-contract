@@ -512,3 +512,108 @@ msgstr ""
 #: release/power-contract/power-contract/inc/templates/pages/settings/woocommerce.php:30
 msgid "Display Contract after checkout, before thank you page 開發中..."
 msgstr ""
+
+#: inc/templates/pages/settings/email.php
+msgid "Notification emails to customers"
+msgstr ""
+
+#: inc/templates/pages/settings/email.php
+msgid "The recipient is chosen in this order: the billing email of the order, the email of the logged-in account, then the \"user_email\" field in the contract template. If none is found, no email is sent."
+msgstr ""
+
+#: inc/templates/pages/settings/email.php
+msgid "Available placeholders:"
+msgstr ""
+
+#: inc/templates/pages/settings/email.php
+msgid "When the contract is signed"
+msgstr ""
+
+#: inc/templates/pages/settings/email.php
+msgid "When the contract is approved"
+msgstr ""
+
+#: inc/templates/pages/settings/email.php
+msgid "When the contract is rejected"
+msgstr ""
+
+#: inc/templates/pages/settings/email.php
+msgid "Email subject"
+msgstr ""
+
+#: inc/templates/pages/settings/email.php
+msgid "Email content"
+msgstr ""
+
+#: inc/templates/pages/settings/email.php
+msgid "Leave the subject or content blank to use the default text."
+msgstr ""
+
+#: inc/classes/Resources/Contract/Init.php
+msgid "Sorry, you are not allowed to review this contract."
+msgstr ""
+
+#: inc/classes/Utils/Base.php
+msgid "User Email"
+msgstr ""
+
+#: inc/classes/Email/CustomerEmail.php
+msgid "Sign again"
+msgstr ""
+
+#: inc/classes/Email/CustomerEmail.php
+msgid "View order"
+msgstr ""
+
+#: inc/classes/Email/CustomerEmail.php
+msgid "Visit website"
+msgstr ""
+
+#: inc/classes/Email/CustomerEmail.php
+msgid "Contract approved"
+msgstr ""
+
+#: inc/classes/Email/CustomerEmail.php
+msgid "Contract not approved"
+msgstr ""
+
+#: inc/classes/Email/CustomerEmail.php
+msgid "Waiting for review"
+msgstr ""
+
+#: inc/classes/Email/CustomerEmail.php
+msgid "[{site_name}] Your contract \"{contract_name}\" has been approved"
+msgstr ""
+
+#: inc/classes/Email/CustomerEmail.php
+msgid "[{site_name}] Your contract \"{contract_name}\" was not approved"
+msgstr ""
+
+#: inc/classes/Email/CustomerEmail.php
+msgid "[{site_name}] We have received your contract \"{contract_name}\""
+msgstr ""
+
+#: inc/classes/Email/CustomerEmail.php
+msgid "Hello,\n\nYour contract \"{contract_name}\" has been reviewed and approved. No further action is needed."
+msgstr ""
+
+#: inc/classes/Email/CustomerEmail.php
+msgid "Hello,\n\nYour contract \"{contract_name}\" was reviewed but could not be approved.\n\nNext step: please check your details and sign the contract again with the button below. If you have any questions, please contact us."
+msgstr ""
+
+#: inc/classes/Email/CustomerEmail.php
+msgid "Hello,\n\nWe have received your signed contract \"{contract_name}\". It is now waiting for review, and we will email you once the review is complete."
+msgstr ""
+
+#: inc/templates/components/emails/customer-notification.php
+msgid "Contract Name"
+msgstr ""
+
+#: inc/templates/components/emails/customer-notification.php
+msgid "Contract Number"
+msgstr ""
+
+#. translators: %s: site name
+#: inc/templates/components/emails/customer-notification.php
+msgid "This is an automatic notification from %s."
+msgstr ""

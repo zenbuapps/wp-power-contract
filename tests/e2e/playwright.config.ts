@@ -13,7 +13,7 @@ export default defineConfig({
     ['html', { open: 'never' }],
   ],
   use: {
-    baseURL: 'http://localhost:8892',
+    baseURL: process.env.E2E_BASE_URL ?? 'http://localhost:8892',
     storageState: '.auth/admin.json',
     extraHTTPHeaders: {
       'X-WP-Nonce': '',

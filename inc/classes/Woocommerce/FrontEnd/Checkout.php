@@ -98,6 +98,7 @@ final class Checkout {
 				[
 					'redirect' => 'thankyou',
 					'order_id' => $order->get_id(),
+					'key'      => $order->get_order_key(), // 簽署時用來確認訂單是本人的
 				],
 				\get_permalink($chosen_contract_template)
 				);

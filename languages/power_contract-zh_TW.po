@@ -57,7 +57,7 @@ msgstr ""
 #: ../../../../../../test/app/public/wp-content/plugins/power-contract/inc/classes/Resources/Contract/Init.php:139
 #: ../../../../../../test/app/public/wp-content/plugins/power-contract/release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:139
 msgid "Contract"
-msgstr ""
+msgstr "合約"
 
 #: ../../../../../../test/app/public/wp-content/plugins/power-contract/inc/classes/Utils/Base.php:36
 #: ../../../../../../test/app/public/wp-content/plugins/power-contract/release/power-contract/power-contract/inc/classes/Utils/Base.php:36
@@ -152,7 +152,7 @@ msgstr ""
 #: ../../../../../../test/app/public/wp-content/plugins/power-contract/inc/classes/Resources/Contract/Init.php:194
 #: ../../../../../../test/app/public/wp-content/plugins/power-contract/release/power-contract/power-contract/inc/classes/Resources/Contract/Init.php:194
 msgid "Status"
-msgstr ""
+msgstr "狀態"
 
 #: ../../../../../../test/app/public/wp-content/plugins/power-contract/inc/templates/pages/settings/index.php:41
 #: ../../../../../../test/app/public/wp-content/plugins/power-contract/release/power-contract/power-contract/inc/templates/pages/settings/index.php:41
@@ -192,3 +192,112 @@ msgstr ""
 #. Description of the plugin
 msgid "WordPress 線上簽合約 & 審批 外掛"
 msgstr ""
+
+#: inc/templates/pages/settings/email.php
+msgid "The email recipients to be notified for contract review."
+msgstr "有新合約待審核時，要通知的管理者 email"
+
+#: inc/templates/pages/settings/email.php
+msgid "Notification emails to customers"
+msgstr "寄給客人的通知信"
+
+#: inc/templates/pages/settings/email.php
+msgid "The recipient is chosen in this order: the billing email of the order, the email of the logged-in account, then the \"user_email\" field in the contract template. If none is found, no email is sent."
+msgstr "收件人依序為：訂單的帳單 email、登入帳號的 email、合約模板中「user_email」欄位填寫的 email。都找不到時不會寄信。"
+
+#: inc/templates/pages/settings/email.php
+msgid "Available placeholders:"
+msgstr "可使用的變數："
+
+#: inc/templates/pages/settings/email.php
+msgid "When the contract is signed"
+msgstr "簽約完成時寄信"
+
+#: inc/templates/pages/settings/email.php
+msgid "When the contract is approved"
+msgstr "審核通過時寄信"
+
+#: inc/templates/pages/settings/email.php
+msgid "When the contract is rejected"
+msgstr "審核退回時寄信"
+
+#: inc/templates/pages/settings/email.php
+msgid "Email subject"
+msgstr "信件主旨"
+
+#: inc/templates/pages/settings/email.php
+msgid "Email content"
+msgstr "信件內文"
+
+#: inc/templates/pages/settings/email.php
+msgid "Leave the subject or content blank to use the default text."
+msgstr "主旨或內文留空時，會使用預設文字。"
+
+#: inc/classes/Resources/Contract/Init.php
+msgid "Sorry, you are not allowed to review this contract."
+msgstr "抱歉，您沒有審核這份合約的權限。"
+
+#: inc/classes/Utils/Base.php
+msgid "User Email"
+msgstr "用戶 Email"
+
+#: inc/classes/Email/CustomerEmail.php
+msgid "Sign again"
+msgstr "重新簽署"
+
+#: inc/classes/Email/CustomerEmail.php
+msgid "View order"
+msgstr "查看訂單"
+
+#: inc/classes/Email/CustomerEmail.php
+msgid "Visit website"
+msgstr "前往網站"
+
+#: inc/classes/Email/CustomerEmail.php
+msgid "Contract approved"
+msgstr "已通過"
+
+#: inc/classes/Email/CustomerEmail.php
+msgid "Contract not approved"
+msgstr "未通過"
+
+#: inc/classes/Email/CustomerEmail.php
+msgid "Waiting for review"
+msgstr "等待審核"
+
+#: inc/classes/Email/CustomerEmail.php
+msgid "[{site_name}] Your contract \"{contract_name}\" has been approved"
+msgstr "【{site_name}】您的合約「{contract_name}」已通過審核"
+
+#: inc/classes/Email/CustomerEmail.php
+msgid "[{site_name}] Your contract \"{contract_name}\" was not approved"
+msgstr "【{site_name}】您的合約「{contract_name}」未通過審核"
+
+#: inc/classes/Email/CustomerEmail.php
+msgid "[{site_name}] We have received your contract \"{contract_name}\""
+msgstr "【{site_name}】已收到您的合約「{contract_name}」"
+
+#: inc/classes/Email/CustomerEmail.php
+msgid "Hello,\n\nYour contract \"{contract_name}\" has been reviewed and approved. No further action is needed."
+msgstr "您好：\n\n您的合約「{contract_name}」已通過審核，不需要再進行其他操作。"
+
+#: inc/classes/Email/CustomerEmail.php
+msgid "Hello,\n\nYour contract \"{contract_name}\" was reviewed but could not be approved.\n\nNext step: please check your details and sign the contract again with the button below. If you have any questions, please contact us."
+msgstr "您好：\n\n您的合約「{contract_name}」經審核後未通過。\n\n下一步：請確認填寫的資料，再按下方按鈕重新簽署。如有任何疑問，歡迎與我們聯絡。"
+
+#: inc/classes/Email/CustomerEmail.php
+msgid "Hello,\n\nWe have received your signed contract \"{contract_name}\". It is now waiting for review, and we will email you once the review is complete."
+msgstr "您好：\n\n我們已收到您簽署的合約「{contract_name}」，目前等待審核，審核完成後會再寄信通知您。"
+
+#: inc/templates/components/emails/customer-notification.php
+msgid "Contract Name"
+msgstr "合約名稱"
+
+#: inc/templates/components/emails/customer-notification.php
+msgid "Contract Number"
+msgstr "合約編號"
+
+#. translators: %s: site name
+#: inc/templates/components/emails/customer-notification.php
+msgid "This is an automatic notification from %s."
+msgstr "這是由 %s 自動寄出的通知信。"
