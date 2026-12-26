@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T13:42:56+00:00\n"
+"POT-Creation-Date: 2026-12-26T13:45:09+00:00\n"
 "Project-Id-Version: Power Contract 0.0.15\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/power-contract\n"
 "X-Domain: power_contract\n"
@@ -60,215 +60,281 @@ msgstr ""
 msgid "Email"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:48
-#: inc/classes/Resources/Contract/Init.php:49
-#: inc/classes/Resources/Contract/Init.php:69
-#: inc/classes/Resources/Contract/Init.php:107
-#: inc/classes/Resources/Contract/Init.php:154
+#: inc/classes/Email/CustomerEmail.php:153
+#: inc/classes/Resources/Contract/Init.php:50
+#: inc/classes/Resources/Contract/Init.php:51
+#: inc/classes/Resources/Contract/Init.php:71
+#: inc/classes/Resources/Contract/Init.php:109
+#: inc/classes/Resources/Contract/Init.php:156
 #: inc/classes/Woocommerce/Admin/Orders.php:42
 msgid "Contract"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:50
-#: inc/classes/Resources/Contract/Init.php:51
+#: inc/classes/Email/CustomerEmail.php:206
+msgid "Sign again"
+msgstr ""
+
+#: inc/classes/Email/CustomerEmail.php:213
+msgid "View order"
+msgstr ""
+
+#: inc/classes/Email/CustomerEmail.php:219
+msgid "Visit website"
+msgstr ""
+
+#: inc/classes/Email/CustomerEmail.php:231
+msgid "Contract approved"
+msgstr ""
+
+#: inc/classes/Email/CustomerEmail.php:232
+msgid "Contract not approved"
+msgstr ""
+
+#: inc/classes/Email/CustomerEmail.php:233
+msgid "Waiting for review"
+msgstr ""
+
+#: inc/classes/Email/CustomerEmail.php:245
+msgid "[{site_name}] Your contract \"{contract_name}\" has been approved"
+msgstr ""
+
+#: inc/classes/Email/CustomerEmail.php:246
+msgid "[{site_name}] Your contract \"{contract_name}\" was not approved"
+msgstr ""
+
+#: inc/classes/Email/CustomerEmail.php:247
+msgid "[{site_name}] We have received your contract \"{contract_name}\""
+msgstr ""
+
+#: inc/classes/Email/CustomerEmail.php:259
+msgid ""
+"Hello,\n"
+"\n"
+"Your contract \"{contract_name}\" has been reviewed and approved. No further action is needed."
+msgstr ""
+
+#: inc/classes/Email/CustomerEmail.php:260
+msgid ""
+"Hello,\n"
+"\n"
+"Your contract \"{contract_name}\" was reviewed but could not be approved.\n"
+"\n"
+"Next step: please check your details and sign the contract again with the button below. If you have any questions, please contact us."
+msgstr ""
+
+#: inc/classes/Email/CustomerEmail.php:261
+msgid ""
+"Hello,\n"
+"\n"
+"We have received your signed contract \"{contract_name}\". It is now waiting for review, and we will email you once the review is complete."
+msgstr ""
+
+#: inc/classes/Resources/Contract/Init.php:52
+#: inc/classes/Resources/Contract/Init.php:53
 #: inc/classes/Resources/ContractTemplate/Init.php:45
 #: inc/classes/Resources/ContractTemplate/Init.php:46
 msgid "Add new"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:52
+#: inc/classes/Resources/Contract/Init.php:54
 #: inc/classes/Resources/ContractTemplate/Init.php:47
 msgid "Edit"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:53
+#: inc/classes/Resources/Contract/Init.php:55
 #: inc/classes/Resources/ContractTemplate/Init.php:48
 msgid "New"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:54
-#: inc/classes/Resources/Contract/Init.php:55
+#: inc/classes/Resources/Contract/Init.php:56
+#: inc/classes/Resources/Contract/Init.php:57
 #: inc/classes/Resources/ContractTemplate/Init.php:49
 #: inc/classes/Resources/ContractTemplate/Init.php:50
 msgid "View"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:56
+#: inc/classes/Resources/Contract/Init.php:58
 msgid "Search Contract"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:57
+#: inc/classes/Resources/Contract/Init.php:59
 #: inc/classes/Resources/ContractTemplate/Init.php:52
 msgid "Not Found"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:58
+#: inc/classes/Resources/Contract/Init.php:60
 #: inc/classes/Resources/ContractTemplate/Init.php:53
 msgid "Not found in trash"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:59
+#: inc/classes/Resources/Contract/Init.php:61
 #: inc/classes/Resources/ContractTemplate/Init.php:54
 msgid "Parent item"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:60
+#: inc/classes/Resources/Contract/Init.php:62
 msgid "All Contracts"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:61
+#: inc/classes/Resources/Contract/Init.php:63
 msgid "Contract archives"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:62
+#: inc/classes/Resources/Contract/Init.php:64
 msgid "Contract attributes"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:63
+#: inc/classes/Resources/Contract/Init.php:65
 msgid "Insert to this Contract"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:64
+#: inc/classes/Resources/Contract/Init.php:66
 msgid "Uploaded to this Contract"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:65
+#: inc/classes/Resources/Contract/Init.php:67
 #: inc/classes/Resources/ContractTemplate/Init.php:60
 msgid "Featured image"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:66
+#: inc/classes/Resources/Contract/Init.php:68
 #: inc/classes/Resources/ContractTemplate/Init.php:61
 msgid "Set featured image"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:67
+#: inc/classes/Resources/Contract/Init.php:69
 #: inc/classes/Resources/ContractTemplate/Init.php:62
 msgid "Remove featured image"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:68
+#: inc/classes/Resources/Contract/Init.php:70
 #: inc/classes/Resources/ContractTemplate/Init.php:63
 msgid "Use featured image"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:70
+#: inc/classes/Resources/Contract/Init.php:72
 msgid "Filter Contract list"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:71
+#: inc/classes/Resources/Contract/Init.php:73
 #: inc/classes/Resources/ContractTemplate/Init.php:66
 msgid "Filter by date"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:72
+#: inc/classes/Resources/Contract/Init.php:74
 msgid "Contract list navigation"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:73
+#: inc/classes/Resources/Contract/Init.php:75
 msgid "Contract list"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:74
+#: inc/classes/Resources/Contract/Init.php:76
 msgid "Contract published"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:75
+#: inc/classes/Resources/Contract/Init.php:77
 msgid "Contract published privately"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:76
+#: inc/classes/Resources/Contract/Init.php:78
 msgid "Contract reverted to draft"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:77
+#: inc/classes/Resources/Contract/Init.php:79
 msgid "Contract scheduled"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:78
+#: inc/classes/Resources/Contract/Init.php:80
 msgid "Contract updated"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:85
+#: inc/classes/Resources/Contract/Init.php:87
 msgctxt "post status"
 msgid "Approved"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:90
+#: inc/classes/Resources/Contract/Init.php:92
 #, php-format
 msgid "Approved <span class=\"count\">(%s)</span>"
 msgid_plural "Approved <span class=\"count\">(%s)</span>"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/classes/Resources/Contract/Init.php:97
+#: inc/classes/Resources/Contract/Init.php:99
 msgctxt "post status"
 msgid "Rejected"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:102
+#: inc/classes/Resources/Contract/Init.php:104
 #, php-format
 msgid "Rejected <span class=\"count\">(%s)</span>"
 msgid_plural "Rejected <span class=\"count\">(%s)</span>"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/classes/Resources/Contract/Init.php:163
+#: inc/classes/Resources/Contract/Init.php:165
 msgid "Approval"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:236
+#: inc/classes/Resources/Contract/Init.php:238
 msgid "Reject"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:237
+#: inc/classes/Resources/Contract/Init.php:239
 msgid "Approve"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:303
+#: inc/classes/Resources/Contract/Init.php:257
+#: inc/classes/Resources/Contract/Init.php:286
+msgid "Sorry, you are not allowed to review this contract."
+msgstr ""
+
+#: inc/classes/Resources/Contract/Init.php:317
 msgid "name"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:304
+#: inc/classes/Resources/Contract/Init.php:318
+#: inc/templates/components/emails/customer-notification.php:20
 msgid "Status"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:306
+#: inc/classes/Resources/Contract/Init.php:320
 msgid "Order ID"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:333
+#: inc/classes/Resources/Contract/Init.php:347
 msgid "pending"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:334
+#: inc/classes/Resources/Contract/Init.php:348
 msgid "approved"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:335
+#: inc/classes/Resources/Contract/Init.php:349
 msgid "rejected"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:416
+#: inc/classes/Resources/Contract/Init.php:430
 msgid "Change to Pending"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:417
+#: inc/classes/Resources/Contract/Init.php:431
 msgid "Change to Approved"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:418
+#: inc/classes/Resources/Contract/Init.php:432
 msgid "Change to Rejected"
 msgstr ""
 
-#: inc/classes/Resources/Contract/Init.php:478
+#: inc/classes/Resources/Contract/Init.php:492
 #, php-format
 msgid "%d contract changed to Pending."
 msgid_plural "%d contracts changed to Pending."
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/classes/Resources/Contract/Init.php:483
+#: inc/classes/Resources/Contract/Init.php:497
 #, php-format
 msgid "%d contract changed to Approved."
 msgid_plural "%d contracts changed to Approved."
@@ -363,52 +429,106 @@ msgid "Contract Amount"
 msgstr ""
 
 #: inc/classes/Utils/Base.php:35
-msgid "User Address"
+msgid "User Email"
 msgstr ""
 
 #: inc/classes/Utils/Base.php:36
-msgid "User Identity"
+msgid "User Address"
 msgstr ""
 
 #: inc/classes/Utils/Base.php:37
-msgid "User Phone"
+msgid "User Identity"
 msgstr ""
 
 #: inc/classes/Utils/Base.php:38
-msgid "未驗證的訂單編號"
+msgid "User Phone"
 msgstr ""
 
 #: inc/classes/Utils/Base.php:39
-#: inc/classes/Utils/Base.php:41
-msgid "Signed Contract"
+msgid "未驗證的訂單編號"
 msgstr ""
 
 #: inc/classes/Utils/Base.php:40
+#: inc/classes/Utils/Base.php:42
+msgid "Signed Contract"
+msgstr ""
+
+#: inc/classes/Utils/Base.php:41
 msgid "Signed At"
 msgstr ""
 
-#: inc/classes/Utils/Base.php:42
+#: inc/classes/Utils/Base.php:43
 msgid "relation_order_id"
 msgstr ""
 
-#: inc/classes/Utils/Base.php:43
+#: inc/classes/Utils/Base.php:44
 msgid "customer_name"
 msgstr ""
 
-#: inc/classes/Utils/Base.php:44
+#: inc/classes/Utils/Base.php:45
 msgid "customer_email"
 msgstr ""
 
-#: inc/classes/Utils/Base.php:45
+#: inc/classes/Utils/Base.php:46
 msgid "customer_phone"
 msgstr ""
 
-#: inc/classes/Utils/Base.php:46
+#: inc/classes/Utils/Base.php:47
 msgid "customer_address"
 msgstr ""
 
-#: inc/templates/pages/settings/email.php:19
+#: inc/templates/components/emails/customer-notification.php:18
+msgid "Contract Name"
+msgstr ""
+
+#: inc/templates/components/emails/customer-notification.php:19
+msgid "Contract Number"
+msgstr ""
+
+#. translators: %s: site name
+#: inc/templates/components/emails/customer-notification.php:64
+#, php-format
+msgid "This is an automatic notification from %s."
+msgstr ""
+
+#: inc/templates/pages/settings/email.php:20
 msgid "The email recipients to be notified for contract review."
+msgstr ""
+
+#: inc/templates/pages/settings/email.php:48
+msgid "Notification emails to customers"
+msgstr ""
+
+#: inc/templates/pages/settings/email.php:60
+msgid "The recipient is chosen in this order: the billing email of the order, the email of the logged-in account, then the \"user_email\" field in the contract template. If none is found, no email is sent."
+msgstr ""
+
+#: inc/templates/pages/settings/email.php:61
+msgid "Available placeholders:"
+msgstr ""
+
+#: inc/templates/pages/settings/email.php:65
+msgid "When the contract is signed"
+msgstr ""
+
+#: inc/templates/pages/settings/email.php:66
+msgid "When the contract is approved"
+msgstr ""
+
+#: inc/templates/pages/settings/email.php:67
+msgid "When the contract is rejected"
+msgstr ""
+
+#: inc/templates/pages/settings/email.php:82
+msgid "Email subject"
+msgstr ""
+
+#: inc/templates/pages/settings/email.php:85
+msgid "Email content"
+msgstr ""
+
+#: inc/templates/pages/settings/email.php:88
+msgid "Leave the subject or content blank to use the default text."
 msgstr ""
 
 #: inc/templates/pages/settings/general.php:18

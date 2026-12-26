@@ -78,6 +78,60 @@ final class SettingsDTO extends DTO {
 	public $chosen_contract_template = '';
 
 	/**
+	 * @var bool
+	 * 是否寄簽約完成信給客人，沒有設定時一律關閉
+	 */
+	public $customer_email_signed_enabled = false;
+
+	/**
+	 * @var string
+	 * 簽約完成信主旨，空的話使用預設值
+	 */
+	public $customer_email_signed_subject = '';
+
+	/**
+	 * @var string
+	 * 簽約完成信內文，空的話使用預設值
+	 */
+	public $customer_email_signed_body = '';
+
+	/**
+	 * @var bool
+	 * 是否寄審核通過信給客人，沒有設定時一律關閉
+	 */
+	public $customer_email_approved_enabled = false;
+
+	/**
+	 * @var string
+	 * 審核通過信主旨，空的話使用預設值
+	 */
+	public $customer_email_approved_subject = '';
+
+	/**
+	 * @var string
+	 * 審核通過信內文，空的話使用預設值
+	 */
+	public $customer_email_approved_body = '';
+
+	/**
+	 * @var bool
+	 * 是否寄審核退回信給客人，沒有設定時一律關閉
+	 */
+	public $customer_email_rejected_enabled = false;
+
+	/**
+	 * @var string
+	 * 審核退回信主旨，空的話使用預設值
+	 */
+	public $customer_email_rejected_subject = '';
+
+	/**
+	 * @var string
+	 * 審核退回信內文，空的話使用預設值
+	 */
+	public $customer_email_rejected_body = '';
+
+	/**
 	 * Constructor.
 	 *
 	 * @param array<string, string> $input Input values.

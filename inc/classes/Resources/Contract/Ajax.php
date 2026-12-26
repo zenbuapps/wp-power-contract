@@ -11,6 +11,7 @@ use J7\PowerContract\Plugin;
 use J7\PowerContract\Utils\OrderAccess;
 use J7\WpUtils\Classes\WP;
 use J7\WpUtils\Classes\General;
+use J7\PowerContract\Email\Recipient;
 
 if (class_exists('J7\PowerContract\Resources\Contract\Ajax')) {
 	return;
@@ -50,6 +51,8 @@ final class Ajax {
 		unset( $_POST['action'] );
 		$post_data               = WP::sanitize_text_field_deep( $_POST, false, [ 'screenshot', 'signature' ] );
 		$post_data['client_ip']  = General::get_client_ip();
+		// _pct_ 開頭的 meta 只能由伺服器寫入
+		$post_data = \array_filter( $post_data, static fn( $key ) => !\str_starts_with( (string) $key, '_pct_' ), ARRAY_FILTER_USE_KEY );
 		try {
 			WP::include_required_params( $post_data, [ 'contract_template_id' ] );
 		} catch ( \Exception $e ) {
@@ -87,6 +90,8 @@ final class Ajax {
 
 		$contract_template_name      = \get_the_title( $meta_data['contract_template_id'] );
 		$meta_data['screenshot_url'] = $img_info['url'];
+
+		$meta_data[ Recipient::META_KEY ] = Recipient::detect_source( $meta_data, $user_id );
 
 		$data['meta_input'] = $meta_data;
 		$default_args       = [

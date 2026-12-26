@@ -5,6 +5,7 @@
 
 use J7\PowerContract\Admin\Settings;
 use J7\PowerContract\Admin\SettingsDTO;
+use J7\PowerContract\Email\CustomerEmail;
 use J7\PowerContract\Plugin;
 
 
@@ -38,6 +39,55 @@ foreach ($emails as $index => $email) {
 	);
 }
 echo '</div>';
+
+echo '<sl-divider class="my-8"></sl-divider>';
+
+Plugin::safe_get(
+	'typography/title',
+	[
+		'value'  => __('Notification emails to customers', 'power_contract'),
+		'styles' => [ 'margin-bottom' => '1rem' ],
+	]
+);
+
+printf(
+/*html*/'
+<div class="max-w-[48rem] mb-6 text-sm text-gray-600">
+	<p>%1$s</p>
+	<p>%2$s</p>
+</div>
+',
+esc_html__('The recipient is chosen in this order: the billing email of the order, the email of the logged-in account, then the "user_email" field in the contract template. If none is found, no email is sent.', 'power_contract'),
+esc_html__('Available placeholders:', 'power_contract') . ' <code>{contract_name}</code> <code>{contract_id}</code> <code>{status}</code> <code>{site_name}</code>',
+);
+
+$customer_emails = [
+	CustomerEmail::SIGNED   => __('When the contract is signed', 'power_contract'),
+	CustomerEmail::APPROVED => __('When the contract is approved', 'power_contract'),
+	CustomerEmail::REJECTED => __('When the contract is rejected', 'power_contract'),
+];
+
+foreach ($customer_emails as $customer_email_type => $customer_email_label) {
+	printf(
+	/*html*/'
+	<div class="max-w-[48rem] mb-6 p-4 bg-white rounded-lg border border-solid border-gray-200">
+		<sl-checkbox %1$s name="%2$s">%3$s</sl-checkbox>
+		<sl-input label="%4$s" name="%5$s" value="%6$s" class="mt-4"></sl-input>
+		<sl-textarea label="%7$s" name="%8$s" value="%9$s" class="mt-4" rows="6" resize="auto" help-text="%10$s"></sl-textarea>
+	</div>
+	',
+	CustomerEmail::is_enabled($customer_email_type) ? 'checked' : '',
+	esc_attr(SettingsDTO::get_field_name("customer_email_{$customer_email_type}_enabled")),
+	esc_html($customer_email_label),
+	esc_attr__('Email subject', 'power_contract'),
+	esc_attr(SettingsDTO::get_field_name("customer_email_{$customer_email_type}_subject")),
+	esc_attr(CustomerEmail::get_subject($customer_email_type)),
+	esc_attr__('Email content', 'power_contract'),
+	esc_attr(SettingsDTO::get_field_name("customer_email_{$customer_email_type}_body")),
+	esc_attr(CustomerEmail::get_body($customer_email_type)),
+	esc_attr__('Leave the subject or content blank to use the default text.', 'power_contract'),
+	);
+}
 
 ?>
 

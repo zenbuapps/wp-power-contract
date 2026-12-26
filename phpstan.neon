@@ -12,3 +12,4 @@ parameters:
 		- vendor/php-stubs/wordpress-stubs/wordpress-stubs.php
 		- vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
 		- stubs/wp-utils.stub.php
+		- stubs/constants.stub.php

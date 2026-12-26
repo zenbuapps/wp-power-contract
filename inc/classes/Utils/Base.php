@@ -32,6 +32,7 @@ abstract class Base {
 			'signature' =>  __('Signature', 'power_contract'),
 			'user_name' =>  __('User Name', 'power_contract'),
 			'contract_amount' =>  __('Contract Amount', 'power_contract'),
+			'user_email' =>  __('User Email', 'power_contract'),
 			'user_address' =>  __('User Address', 'power_contract'),
 			'user_identity' =>  __('User Identity', 'power_contract'),
 			'user_phone' =>  __('User Phone', 'power_contract'),

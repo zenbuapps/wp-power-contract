@@ -9,8 +9,8 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-26T13:42:56+00:00\n"
-"POT-Creation-Date: 2026-12-26T13:42:56+00:00\n"
+"PO-Revision-Date: 2026-12-26T13:45:09+00:00\n"
+"POT-Creation-Date: 2026-12-26T13:45:09+00:00\n"
 "Project-Id-Version: Power Contract 0.0.15\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/power-contract\n"
 "X-Domain: power_contract\n"
@@ -62,212 +62,278 @@ msgstr "尚未安裝 WooCommerce"
 msgid "Email"
 msgstr "Email"
 
-#: inc/classes/Resources/Contract/Init.php:48
-#: inc/classes/Resources/Contract/Init.php:49
-#: inc/classes/Resources/Contract/Init.php:69
-#: inc/classes/Resources/Contract/Init.php:107
-#: inc/classes/Resources/Contract/Init.php:154
+#: inc/classes/Email/CustomerEmail.php:153
+#: inc/classes/Resources/Contract/Init.php:50
+#: inc/classes/Resources/Contract/Init.php:51
+#: inc/classes/Resources/Contract/Init.php:71
+#: inc/classes/Resources/Contract/Init.php:109
+#: inc/classes/Resources/Contract/Init.php:156
 #: inc/classes/Woocommerce/Admin/Orders.php:42
 msgid "Contract"
 msgstr "合約"
 
-#: inc/classes/Resources/Contract/Init.php:50
-#: inc/classes/Resources/Contract/Init.php:51
+#: inc/classes/Email/CustomerEmail.php:206
+msgid "Sign again"
+msgstr "重新簽署"
+
+#: inc/classes/Email/CustomerEmail.php:213
+msgid "View order"
+msgstr "查看訂單"
+
+#: inc/classes/Email/CustomerEmail.php:219
+msgid "Visit website"
+msgstr "前往網站"
+
+#: inc/classes/Email/CustomerEmail.php:231
+msgid "Contract approved"
+msgstr "已通過"
+
+#: inc/classes/Email/CustomerEmail.php:232
+msgid "Contract not approved"
+msgstr "未通過"
+
+#: inc/classes/Email/CustomerEmail.php:233
+msgid "Waiting for review"
+msgstr "等待審核"
+
+#: inc/classes/Email/CustomerEmail.php:245
+msgid "[{site_name}] Your contract \"{contract_name}\" has been approved"
+msgstr "【{site_name}】您的合約「{contract_name}」已通過審核"
+
+#: inc/classes/Email/CustomerEmail.php:246
+msgid "[{site_name}] Your contract \"{contract_name}\" was not approved"
+msgstr "【{site_name}】您的合約「{contract_name}」未通過審核"
+
+#: inc/classes/Email/CustomerEmail.php:247
+msgid "[{site_name}] We have received your contract \"{contract_name}\""
+msgstr "【{site_name}】已收到您的合約「{contract_name}」"
+
+#: inc/classes/Email/CustomerEmail.php:259
+msgid ""
+"Hello,\n"
+"\n"
+"Your contract \"{contract_name}\" has been reviewed and approved. No further action is needed."
+msgstr "您好：\n\n您的合約「{contract_name}」已通過審核，不需要再進行其他操作。"
+
+#: inc/classes/Email/CustomerEmail.php:260
+msgid ""
+"Hello,\n"
+"\n"
+"Your contract \"{contract_name}\" was reviewed but could not be approved.\n"
+"\n"
+"Next step: please check your details and sign the contract again with the button below. If you have any questions, please contact us."
+msgstr "您好：\n\n您的合約「{contract_name}」經審核後未通過。\n\n下一步：請確認填寫的資料，再按下方按鈕重新簽署。如有任何疑問，歡迎與我們聯絡。"
+
+#: inc/classes/Email/CustomerEmail.php:261
+msgid ""
+"Hello,\n"
+"\n"
+"We have received your signed contract \"{contract_name}\". It is now waiting for review, and we will email you once the review is complete."
+msgstr "您好：\n\n我們已收到您簽署的合約「{contract_name}」，目前等待審核，審核完成後會再寄信通知您。"
+
+#: inc/classes/Resources/Contract/Init.php:52
+#: inc/classes/Resources/Contract/Init.php:53
 #: inc/classes/Resources/ContractTemplate/Init.php:45
 #: inc/classes/Resources/ContractTemplate/Init.php:46
 msgid "Add new"
 msgstr "新增"
 
-#: inc/classes/Resources/Contract/Init.php:52
+#: inc/classes/Resources/Contract/Init.php:54
 #: inc/classes/Resources/ContractTemplate/Init.php:47
 msgid "Edit"
 msgstr "編輯"
 
-#: inc/classes/Resources/Contract/Init.php:53
+#: inc/classes/Resources/Contract/Init.php:55
 #: inc/classes/Resources/ContractTemplate/Init.php:48
 msgid "New"
 msgstr "新增"
 
-#: inc/classes/Resources/Contract/Init.php:54
-#: inc/classes/Resources/Contract/Init.php:55
+#: inc/classes/Resources/Contract/Init.php:56
+#: inc/classes/Resources/Contract/Init.php:57
 #: inc/classes/Resources/ContractTemplate/Init.php:49
 #: inc/classes/Resources/ContractTemplate/Init.php:50
 msgid "View"
 msgstr "檢視"
 
-#: inc/classes/Resources/Contract/Init.php:56
+#: inc/classes/Resources/Contract/Init.php:58
 msgid "Search Contract"
 msgstr "搜尋合約"
 
-#: inc/classes/Resources/Contract/Init.php:57
+#: inc/classes/Resources/Contract/Init.php:59
 #: inc/classes/Resources/ContractTemplate/Init.php:52
 msgid "Not Found"
 msgstr "找不到合約"
 
-#: inc/classes/Resources/Contract/Init.php:58
+#: inc/classes/Resources/Contract/Init.php:60
 #: inc/classes/Resources/ContractTemplate/Init.php:53
 msgid "Not found in trash"
 msgstr "回收桶中沒有資料"
 
-#: inc/classes/Resources/Contract/Init.php:59
+#: inc/classes/Resources/Contract/Init.php:61
 #: inc/classes/Resources/ContractTemplate/Init.php:54
 msgid "Parent item"
 msgstr "上層項目"
 
-#: inc/classes/Resources/Contract/Init.php:60
+#: inc/classes/Resources/Contract/Init.php:62
 msgid "All Contracts"
 msgstr "所有合約"
 
-#: inc/classes/Resources/Contract/Init.php:61
+#: inc/classes/Resources/Contract/Init.php:63
 msgid "Contract archives"
 msgstr "合約彙整"
 
-#: inc/classes/Resources/Contract/Init.php:62
+#: inc/classes/Resources/Contract/Init.php:64
 msgid "Contract attributes"
 msgstr "合約屬性"
 
-#: inc/classes/Resources/Contract/Init.php:63
+#: inc/classes/Resources/Contract/Init.php:65
 msgid "Insert to this Contract"
 msgstr "插入至這份合約"
 
-#: inc/classes/Resources/Contract/Init.php:64
+#: inc/classes/Resources/Contract/Init.php:66
 msgid "Uploaded to this Contract"
 msgstr "已上傳至這份合約"
 
-#: inc/classes/Resources/Contract/Init.php:65
+#: inc/classes/Resources/Contract/Init.php:67
 #: inc/classes/Resources/ContractTemplate/Init.php:60
 msgid "Featured image"
 msgstr "精選圖片"
 
-#: inc/classes/Resources/Contract/Init.php:66
+#: inc/classes/Resources/Contract/Init.php:68
 #: inc/classes/Resources/ContractTemplate/Init.php:61
 msgid "Set featured image"
 msgstr "設定精選圖片"
 
-#: inc/classes/Resources/Contract/Init.php:67
+#: inc/classes/Resources/Contract/Init.php:69
 #: inc/classes/Resources/ContractTemplate/Init.php:62
 msgid "Remove featured image"
 msgstr "移除精選圖片"
 
-#: inc/classes/Resources/Contract/Init.php:68
+#: inc/classes/Resources/Contract/Init.php:70
 #: inc/classes/Resources/ContractTemplate/Init.php:63
 msgid "Use featured image"
 msgstr "使用精選圖片"
 
-#: inc/classes/Resources/Contract/Init.php:70
+#: inc/classes/Resources/Contract/Init.php:72
 msgid "Filter Contract list"
 msgstr "篩選合約列表"
 
-#: inc/classes/Resources/Contract/Init.php:71
+#: inc/classes/Resources/Contract/Init.php:73
 #: inc/classes/Resources/ContractTemplate/Init.php:66
 msgid "Filter by date"
 msgstr "依日期篩選"
 
-#: inc/classes/Resources/Contract/Init.php:72
+#: inc/classes/Resources/Contract/Init.php:74
 msgid "Contract list navigation"
 msgstr "合約列表導覽"
 
-#: inc/classes/Resources/Contract/Init.php:73
+#: inc/classes/Resources/Contract/Init.php:75
 msgid "Contract list"
 msgstr "合約列表"
 
-#: inc/classes/Resources/Contract/Init.php:74
+#: inc/classes/Resources/Contract/Init.php:76
 msgid "Contract published"
 msgstr "合約已發佈"
 
-#: inc/classes/Resources/Contract/Init.php:75
+#: inc/classes/Resources/Contract/Init.php:77
 msgid "Contract published privately"
 msgstr "合約已私密發佈"
 
-#: inc/classes/Resources/Contract/Init.php:76
+#: inc/classes/Resources/Contract/Init.php:78
 msgid "Contract reverted to draft"
 msgstr "合約已還原為草稿"
 
-#: inc/classes/Resources/Contract/Init.php:77
+#: inc/classes/Resources/Contract/Init.php:79
 msgid "Contract scheduled"
 msgstr "合約已排程"
 
-#: inc/classes/Resources/Contract/Init.php:78
+#: inc/classes/Resources/Contract/Init.php:80
 msgid "Contract updated"
 msgstr "合約已更新"
 
-#: inc/classes/Resources/Contract/Init.php:85
+#: inc/classes/Resources/Contract/Init.php:87
 msgctxt "post status"
 msgid "Approved"
 msgstr "已審核"
 
-#: inc/classes/Resources/Contract/Init.php:90
+#: inc/classes/Resources/Contract/Init.php:92
 #, php-format
 msgid "Approved <span class=\"count\">(%s)</span>"
 msgid_plural "Approved <span class=\"count\">(%s)</span>"
 msgstr[0] "已審核 <span class=\"count\">(%s)</span>"
 
-#: inc/classes/Resources/Contract/Init.php:97
+#: inc/classes/Resources/Contract/Init.php:99
 msgctxt "post status"
 msgid "Rejected"
 msgstr "已拒絕"
 
-#: inc/classes/Resources/Contract/Init.php:102
+#: inc/classes/Resources/Contract/Init.php:104
 #, php-format
 msgid "Rejected <span class=\"count\">(%s)</span>"
 msgid_plural "Rejected <span class=\"count\">(%s)</span>"
 msgstr[0] "已拒絕 <span class=\"count\">(%s)</span>"
 
-#: inc/classes/Resources/Contract/Init.php:163
+#: inc/classes/Resources/Contract/Init.php:165
 msgid "Approval"
 msgstr "審核"
 
-#: inc/classes/Resources/Contract/Init.php:236
+#: inc/classes/Resources/Contract/Init.php:238
 msgid "Reject"
 msgstr "拒絕"
 
-#: inc/classes/Resources/Contract/Init.php:237
+#: inc/classes/Resources/Contract/Init.php:239
 msgid "Approve"
 msgstr "核准"
 
-#: inc/classes/Resources/Contract/Init.php:303
+#: inc/classes/Resources/Contract/Init.php:257
+#: inc/classes/Resources/Contract/Init.php:286
+msgid "Sorry, you are not allowed to review this contract."
+msgstr "抱歉，您沒有審核這份合約的權限。"
+
+#: inc/classes/Resources/Contract/Init.php:317
 msgid "name"
 msgstr "姓名"
 
-#: inc/classes/Resources/Contract/Init.php:304
+#: inc/classes/Resources/Contract/Init.php:318
+#: inc/templates/components/emails/customer-notification.php:20
 msgid "Status"
 msgstr "狀態"
 
-#: inc/classes/Resources/Contract/Init.php:306
+#: inc/classes/Resources/Contract/Init.php:320
 msgid "Order ID"
 msgstr "訂單編號"
 
-#: inc/classes/Resources/Contract/Init.php:333
+#: inc/classes/Resources/Contract/Init.php:347
 msgid "pending"
 msgstr "審核中"
 
-#: inc/classes/Resources/Contract/Init.php:334
+#: inc/classes/Resources/Contract/Init.php:348
 msgid "approved"
 msgstr "已審核"
 
-#: inc/classes/Resources/Contract/Init.php:335
+#: inc/classes/Resources/Contract/Init.php:349
 msgid "rejected"
 msgstr "已拒絕"
 
-#: inc/classes/Resources/Contract/Init.php:416
+#: inc/classes/Resources/Contract/Init.php:430
 msgid "Change to Pending"
 msgstr "改為審核中"
 
-#: inc/classes/Resources/Contract/Init.php:417
+#: inc/classes/Resources/Contract/Init.php:431
 msgid "Change to Approved"
 msgstr "改為已審核"
 
-#: inc/classes/Resources/Contract/Init.php:418
+#: inc/classes/Resources/Contract/Init.php:432
 msgid "Change to Rejected"
 msgstr "改為已拒絕"
 
-#: inc/classes/Resources/Contract/Init.php:478
+#: inc/classes/Resources/Contract/Init.php:492
 #, php-format
 msgid "%d contract changed to Pending."
 msgid_plural "%d contracts changed to Pending."
 msgstr[0] "已將 %d 份合約改為審核中。"
 
-#: inc/classes/Resources/Contract/Init.php:483
+#: inc/classes/Resources/Contract/Init.php:497
 #, php-format
 msgid "%d contract changed to Approved."
 msgid_plural "%d contracts changed to Approved."
@@ -361,53 +427,107 @@ msgid "Contract Amount"
 msgstr "合約金額"
 
 #: inc/classes/Utils/Base.php:35
+msgid "User Email"
+msgstr "用戶 Email"
+
+#: inc/classes/Utils/Base.php:36
 msgid "User Address"
 msgstr "用戶地址"
 
-#: inc/classes/Utils/Base.php:36
+#: inc/classes/Utils/Base.php:37
 msgid "User Identity"
 msgstr "用戶身分證字號"
 
-#: inc/classes/Utils/Base.php:37
+#: inc/classes/Utils/Base.php:38
 msgid "User Phone"
 msgstr "用戶手機"
 
-#: inc/classes/Utils/Base.php:38
+#: inc/classes/Utils/Base.php:39
 msgid "未驗證的訂單編號"
 msgstr "未驗證的訂單編號"
 
-#: inc/classes/Utils/Base.php:39
-#: inc/classes/Utils/Base.php:41
+#: inc/classes/Utils/Base.php:40
+#: inc/classes/Utils/Base.php:42
 msgid "Signed Contract"
 msgstr "已簽署的合約"
 
-#: inc/classes/Utils/Base.php:40
+#: inc/classes/Utils/Base.php:41
 msgid "Signed At"
 msgstr "簽署時間"
 
-#: inc/classes/Utils/Base.php:42
+#: inc/classes/Utils/Base.php:43
 msgid "relation_order_id"
 msgstr "關聯訂單"
 
-#: inc/classes/Utils/Base.php:43
+#: inc/classes/Utils/Base.php:44
 msgid "customer_name"
 msgstr "客戶姓名"
 
-#: inc/classes/Utils/Base.php:44
+#: inc/classes/Utils/Base.php:45
 msgid "customer_email"
 msgstr "客戶 Email"
 
-#: inc/classes/Utils/Base.php:45
+#: inc/classes/Utils/Base.php:46
 msgid "customer_phone"
 msgstr "客戶電話"
 
-#: inc/classes/Utils/Base.php:46
+#: inc/classes/Utils/Base.php:47
 msgid "customer_address"
 msgstr "客戶地址"
 
-#: inc/templates/pages/settings/email.php:19
+#: inc/templates/components/emails/customer-notification.php:18
+msgid "Contract Name"
+msgstr "合約名稱"
+
+#: inc/templates/components/emails/customer-notification.php:19
+msgid "Contract Number"
+msgstr "合約編號"
+
+#. translators: %s: site name
+#: inc/templates/components/emails/customer-notification.php:64
+#, php-format
+msgid "This is an automatic notification from %s."
+msgstr "這是由 %s 自動寄出的通知信。"
+
+#: inc/templates/pages/settings/email.php:20
 msgid "The email recipients to be notified for contract review."
 msgstr "有新合約待審核時，要通知的管理者 email"
+
+#: inc/templates/pages/settings/email.php:48
+msgid "Notification emails to customers"
+msgstr "寄給客人的通知信"
+
+#: inc/templates/pages/settings/email.php:60
+msgid "The recipient is chosen in this order: the billing email of the order, the email of the logged-in account, then the \"user_email\" field in the contract template. If none is found, no email is sent."
+msgstr "收件人依序為：訂單的帳單 email、登入帳號的 email、合約模板中「user_email」欄位填寫的 email。都找不到時不會寄信。"
+
+#: inc/templates/pages/settings/email.php:61
+msgid "Available placeholders:"
+msgstr "可使用的變數："
+
+#: inc/templates/pages/settings/email.php:65
+msgid "When the contract is signed"
+msgstr "簽約完成時寄信"
+
+#: inc/templates/pages/settings/email.php:66
+msgid "When the contract is approved"
+msgstr "審核通過時寄信"
+
+#: inc/templates/pages/settings/email.php:67
+msgid "When the contract is rejected"
+msgstr "審核退回時寄信"
+
+#: inc/templates/pages/settings/email.php:82
+msgid "Email subject"
+msgstr "信件主旨"
+
+#: inc/templates/pages/settings/email.php:85
+msgid "Email content"
+msgstr "信件內文"
+
+#: inc/templates/pages/settings/email.php:88
+msgid "Leave the subject or content blank to use the default text."
+msgstr "主旨或內文留空時，會使用預設文字。"
 
 #: inc/templates/pages/settings/general.php:18
 msgid "Modal message after signed successfully"

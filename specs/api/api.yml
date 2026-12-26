@@ -67,6 +67,10 @@ components:
         user_phone:
           type: string
           description: 簽署者手機號碼
+        user_email:
+          type: string
+          format: email
+          description: 簽署者 email（選填），合約模板有 user_email 欄位時才會用來寄通知信
         contract_amount:
           type: string
           description: 合約金額
