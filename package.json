@@ -1,6 +1,6 @@
 {
 	"name": "create-power-contract",
-	"version": "0.0.14",
+	"version": "0.0.15",
 	"type": "module",
 	"scripts": {
 		"bootstrap": "composer install --no-interaction",
