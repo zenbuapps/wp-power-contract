@@ -81,6 +81,9 @@ components:
         _order_id:
           type: integer
           description: 關聯的 WooCommerce 訂單 ID（選填）
+        _order_key:
+          type: string
+          description: 訂單 key（選填），用來確認訂單是簽署者本人的，不會存進合約
         _redirect:
           type: string
           enum: [checkout, thankyou]

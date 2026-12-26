@@ -8,6 +8,7 @@ declare(strict_types=1);
 namespace J7\PowerContract\Shortcodes;
 
 use J7\PowerContract\Utils\Base;
+use J7\PowerContract\Utils\OrderAccess;
 use J7\PowerContract\Admin\SettingsDTO;
 use J7\WpUtils\Classes\General;
 
@@ -150,7 +151,7 @@ final class Shortcodes {
 		$width,
 		$placeholder,
 		$id ? "id=\"{$id}\"" : '',
-		$value
+		\esc_attr( (string) $value )
 		);
 
 		return $html;
@@ -322,26 +323,14 @@ final class Shortcodes {
 			return $args;
 		}
 
-		$order_id = $_GET['order_id'] ?? null; // phpcs:ignore
-		if (!$order_id) {
-			return $args;
-		}
-
-		$order = \wc_get_order($order_id);
+		// 訂單不是目前瀏覽者的，與沒有訂單的處理方式相同，不透露訂單是否存在
+		$order = OrderAccess::get_order_from_url();
 		if (!$order) {
 			return $args;
 		}
 
-		$user = $order->get_user();
-		if (!$user) {
-			return $args;
-		}
-
-		// TODO 如果當前用戶與訂單用戶不同，就不自動填入，防止被猜出其他用戶個資
-		// $current_user_id = \get_current_user_id();
-		// if ($current_user_id !== $user->ID) {
-		// return $args;
-		// }
+		$user_id    = $order->get_customer_id();
+		$user_phone = $user_id ? \get_user_meta($user_id, 'billing_phone', true) : '';
 
 		$first_name = $order->get_billing_first_name();
 		$last_name  = $order->get_billing_last_name();
@@ -349,10 +338,11 @@ final class Shortcodes {
 
 		$value = match ($args['name']) {
 			'user_name' => $full_name,
-			'user_address' => Base::get_full_address($user->ID, 'shipping'),
-			'user_phone' => \get_user_meta($user->ID, 'billing_phone', true),
+			'user_address' => Base::get_full_address($user_id, 'shipping'),
+			'user_phone' => $user_phone ?: $order->get_billing_phone(),
 			'contract_amount' => $order->get_total(),
-			default => '',
+			// 訪客訂單沿用短碼設定的值
+			default => $user_id ? '' : $args['value'],
 		};
 
 		$args['value'] = $value;

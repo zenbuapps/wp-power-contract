@@ -48,6 +48,15 @@ Feature: 感謝頁前重導向至合約
       Then 回傳的 URL 指向合約模板 #100 的 permalink
       And URL 帶有 "redirect=thankyou" 參數
       And URL 帶有 "order_id=500" 參數
+      And URL 帶有訂單 #500 的訂單 key
+
+  Rule: 後置（狀態）- 只有訂單本人、帶正確訂單 key 或管理訂單權限的人，才會自動填入訂單資料並關聯訂單
+
+    Example: 無法確認訂單歸屬時仍可簽約
+      Given 訪客開啟只帶有 "order_id=500" 的簽署頁
+      When 訪客填寫並送出合約
+      Then 欄位不會自動填入
+      And 合約建立成功，但不關聯訂單，訂單編號另存為待管理者核對的資料
 
   Rule: 前置（狀態）- 重導向條件可透過 filter 自訂
 

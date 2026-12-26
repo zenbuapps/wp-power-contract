@@ -9,7 +9,7 @@ const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
 // ─── Base URL ────────────────────────────────────────────────
-export const BASE_URL = 'http://localhost:8892'
+export const BASE_URL = process.env.E2E_BASE_URL ?? 'http://localhost:8892'
 
 // ─── AJAX / Admin-Post Endpoints ─────────────────────────────
 export const EP = {
