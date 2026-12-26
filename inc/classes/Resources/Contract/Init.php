@@ -7,6 +7,8 @@ declare(strict_types=1);
 
 namespace J7\PowerContract\Resources\Contract;
 
+use J7\PowerContract\Email\CustomerEmail;
+use J7\PowerContract\Email\Recipient;
 use J7\PowerContract\Utils\Base;
 use J7\PowerContract\Resources\ContractTemplate\Init as ContractTemplate;
 
@@ -249,6 +251,12 @@ final class Init {
 	public static function handle_reject_contract(): void {
 		if ( isset( $_GET['post_id'] ) && ! empty( $_GET['post_id'] ) ) {
 			$post_id = intval( $_GET['post_id'] );
+
+			// 核准與拒絕會寄信給客人，只有能編輯這份合約的人才能操作
+			if ( ! \current_user_can( 'edit_post', $post_id ) ) {
+				\wp_die( \esc_html__( 'Sorry, you are not allowed to review this contract.', 'power_contract' ), '', [ 'response' => 403 ] );
+			}
+
 			$post    = get_post( $post_id );
 
 			if ( $post && 'contract' === $post->post_type ) {
@@ -272,6 +280,12 @@ final class Init {
 	public static function handle_approve_contract(): void {
 		if ( isset( $_GET['post_id'] ) && ! empty( $_GET['post_id'] ) ) {
 			$post_id = intval( $_GET['post_id'] );
+
+			// 核准與拒絕會寄信給客人，只有能編輯這份合約的人才能操作
+			if ( ! \current_user_can( 'edit_post', $post_id ) ) {
+				\wp_die( \esc_html__( 'Sorry, you are not allowed to review this contract.', 'power_contract' ), '', [ 'response' => 403 ] );
+			}
+
 			$post    = get_post( $post_id );
 
 			if ( $post && 'contract' === $post->post_type ) {
@@ -488,6 +502,8 @@ final class Init {
 		unset($post_meta['_edit_lock']);
 		unset($post_meta['_thumbnail_id']);
 		unset($post_meta['_order_id']);
+		unset($post_meta[ Recipient::META_KEY ]);
+		unset($post_meta[ CustomerEmail::SIGNED_SENT_META_KEY ]);
 
 		// add screenshot_url
 		$screenshot_url               = \get_post_meta( $post_id, 'screenshot_url', true );

@@ -27,15 +27,28 @@ final class Bootstrap {
 		Shortcodes\Shortcodes::instance();
 		Admin\Settings::instance();
 		Email\Email::instance();
+		Email\CustomerEmail::instance();
 		if (class_exists('WooCommerce')) {
 			Woocommerce\FrontEnd\Checkout::instance();
 			Woocommerce\FrontEnd\MyAccount::instance();
 			Woocommerce\Admin\Orders::instance();
 		}
+		\add_action( 'init', [ __CLASS__, 'load_textdomain' ], 11 );
+		\add_action( 'init', [ Admin\Installer::class, 'maybe_mark_existing' ] );
 		\add_action( 'init', [ __CLASS__, 'register_assets' ], 99 );
 		\add_action( 'admin_enqueue_scripts', [ __CLASS__, 'admin_enqueue_script_list_view' ], 99 );
 		\add_action( 'admin_enqueue_scripts', [ __CLASS__, 'admin_enqueue_script_edit_view' ], 100 );
 		\add_action( 'wp_enqueue_scripts', [ __CLASS__, 'frontend_enqueue_script' ], 99 );
+	}
+
+	/**
+	 * 載入外掛自帶的翻譯
+	 * PluginTrait 傳入的是絕對路徑，但 load_plugin_textdomain 需要相對於外掛目錄的路徑，WordPress 6.7 以前會因此載入不到
+	 *
+	 * @return void
+	 */
+	public static function load_textdomain(): void {
+		\load_plugin_textdomain( 'power_contract', false, \dirname( \plugin_basename( Plugin::$dir . '/plugin.php' ) ) . '/languages' );
 	}
 
 	/**

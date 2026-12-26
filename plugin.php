@@ -58,6 +58,8 @@ final class Plugin {
 		);
 
 		self::$template_page_names = [ 'settings' ];
+
+		\register_activation_hook( __FILE__, [ Admin\Installer::class, 'on_activate' ] );
 	}
 }
 

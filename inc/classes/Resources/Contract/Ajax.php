@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 namespace J7\PowerContract\Resources\Contract;
 
+use J7\PowerContract\Email\Recipient;
 use J7\PowerContract\Plugin;
 use J7\WpUtils\Classes\WP;
 use J7\WpUtils\Classes\General;
@@ -60,6 +61,14 @@ final class Ajax {
 			);
 		}
 
+		// 訂單 key 只用來確認訂單是簽署者自己的，不存進合約
+		$order_key = $post_data['_order_key'] ?? '';
+		$order_key = \is_string( $order_key ) ? $order_key : '';
+		unset( $post_data['_order_key'] );
+
+		// _pct_ 開頭的 meta 只能由伺服器寫入
+		$post_data = \array_filter( $post_data, static fn( $key ) => !\str_starts_with( (string) $key, '_pct_' ), ARRAY_FILTER_USE_KEY );
+
 		$user_id   = \get_current_user_id();
 		$user_name = $post_data['user_name'] ?? '未填寫姓名';
 
@@ -70,6 +79,11 @@ final class Ajax {
 			'data' => $data,
 			'meta_data' => $meta_data
 		] = WP::separator($post_data, 'post');
+
+		// 這是公開表單，狀態、作者、文章 ID 等欄位不能由送出者決定，否則可以自行核准或覆寫別人的合約
+		$data = \array_intersect_key( $data, \array_flip( [ 'post_title', 'post_content', 'post_excerpt' ] ) );
+
+		$meta_data[ Recipient::META_KEY ] = Recipient::detect_source( $meta_data, $user_id, $order_key );
 
 		$contract_template_name      = \get_the_title( $meta_data['contract_template_id'] );
 		$meta_data['screenshot_url'] = $img_info['url'];
@@ -98,6 +112,11 @@ final class Ajax {
 		$redirect     = $args['meta_input']['_redirect'] ?? null;
 		$redirect_url = self::get_redirect_url($order_id, $redirect);
 
+		// 感謝頁網址帶有訂單 key，不能交給只是猜到訂單編號的人；沒有 key 時會顯示不含訂單內容的感謝頁
+		if ( $order_id && ! Recipient::owns_order( $order_id, $user_id, $order_key ) ) {
+			$redirect_url = \remove_query_arg( 'key', $redirect_url );
+		}
+
 		\wp_send_json_success(
 			[
 				'code'         => 'sign_success',
@@ -116,6 +135,10 @@ final class Ajax {
 	 * @return string
 	 */
 	public static function get_redirect_url( ?int $order_id, ?string $redirect ): string {
+		if ( ! \function_exists( 'wc_get_order' ) ) {
+			return '';
+		}
+
 		$order = $order_id ? \wc_get_order( $order_id ) : null;
 		if ($order ) {
 			$order->update_meta_data( 'is_signed', 'yes' );

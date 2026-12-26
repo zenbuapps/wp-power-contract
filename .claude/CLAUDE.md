@@ -38,6 +38,7 @@ J7\PowerContract\
 ├── Admin\
 │   ├── Settings                    # 設定頁管理
 │   ├── SettingsDTO                 # 設定值 DTO
+│   ├── Installer                   # 判斷全新安裝 / 既有網站（只有全新安裝預設開啟客人通知信）
 │   └── setting_tabs.php            # 設定分頁（General / WooCommerce / Email）
 ├── Resources\
 │   ├── Contract\
@@ -47,7 +48,11 @@ J7\PowerContract\
 │   │   └── Utils                   # 合約工具函式
 │   └── ContractTemplate\
 │       └── Init                    # CPT 'contract_template' 註冊
-├── Email\Email                     # 合約建立通知信
+├── Email\
+│   ├── Email                       # 合約建立通知信（給管理者）
+│   ├── CustomerEmail               # 簽約完成 / 審核通過 / 審核退回通知信（給客人）
+│   ├── Recipient                   # 決定客人收件 email 的來源
+│   └── RateLimiter                 # 公開表單觸發寄信的頻率上限
 ├── Shortcodes\Shortcodes           # 5 個 shortcode 註冊 & 渲染
 ├── Utils\Base                      # i18n & 基礎工具
 └── Woocommerce\
@@ -76,6 +81,8 @@ J7\PowerContract\
   - `contract_template_id`, `screenshot_url`, `signature`
   - `user_name`, `user_address`, `user_identity`, `user_phone`, `contract_amount`
   - `client_ip`, `_order_id`, `_redirect`
+  - `user_email`（模板有放 email 欄位時）
+  - `_pct_recipient`（客人通知信收件來源，`_pct_` 開頭只能由伺服器寫入）、`_pct_signed_email_sent`
 
 ---
 
@@ -120,6 +127,8 @@ J7\PowerContract\
 - `power_contract_chosen_contract_template` — 覆寫模板選擇
 - `power_contract_redirect_before_checkout_condition` — 結帳前重導條件
 - `power_contract_redirect_before_thankyou_condition` — 感謝頁前重導條件
+- `power_contract_customer_email` — 調整客人通知信（回傳空陣列則不寄）
+- `power_contract_customer_email_rate_limits` — 客人通知信頻率上限
 
 ---
 
@@ -138,6 +147,8 @@ J7\PowerContract\
 | `display_contract_after_checkout` | bool | 結帳後顯示合約 |
 | `emails` | array | 審核通知收件人 |
 | `chosen_contract_template` | string | 預設模板 ID |
+| `customer_email_{signed,approved,rejected}_enabled` | bool | 是否寄信給客人，沒有這個 key 即為關閉 |
+| `customer_email_{signed,approved,rejected}_{subject,body}` | string | 主旨 / 內文，空白使用預設文字 |
 
 **Settings Tabs:** General / WooCommerce / Email
 

@@ -49,6 +49,12 @@ function _power_contract_manually_load_plugin(): void {
 		echo "警告：Powerhouse 不存在於 {$powerhouse_path}\n";
 	}
 
+	// WooCommerce 為選用：設定環境變數 PCT_TEST_WC=1 才載入，兩種情況都要能通過測試
+	if ( getenv( 'PCT_TEST_WC' ) ) {
+		require_once WP_PLUGIN_DIR . '/woocommerce/woocommerce.php';
+		tests_add_filter( 'setup_theme', [ 'WC_Install', 'install' ] );
+	}
+
 	// 2. 載入 Power Contract plugin
 	require dirname( __DIR__ ) . '/plugin.php';
 }
