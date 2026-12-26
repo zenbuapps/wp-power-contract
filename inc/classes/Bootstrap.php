@@ -33,8 +33,8 @@ final class Bootstrap {
 			Woocommerce\FrontEnd\MyAccount::instance();
 			Woocommerce\Admin\Orders::instance();
 		}
-		\add_action( 'init', [ __CLASS__, 'load_textdomain' ], 11 );
 		\add_action( 'init', [ Admin\Installer::class, 'maybe_mark_existing' ] );
+		\add_action( 'init', [ __CLASS__, 'load_textdomain' ], 0 );
 		\add_action( 'init', [ __CLASS__, 'register_assets' ], 99 );
 		\add_action( 'admin_enqueue_scripts', [ __CLASS__, 'admin_enqueue_script_list_view' ], 99 );
 		\add_action( 'admin_enqueue_scripts', [ __CLASS__, 'admin_enqueue_script_edit_view' ], 100 );
@@ -44,6 +44,7 @@ final class Bootstrap {
 	/**
 	 * 載入外掛自帶的翻譯
 	 * PluginTrait 載入的 text domain 是 power-contract，本外掛的字串使用 power_contract，所以要自行載入
+	 * 選單與文章類型的名稱在 init 預設順位就會翻譯，因此要比它們更早
 	 *
 	 * @return void
 	 */

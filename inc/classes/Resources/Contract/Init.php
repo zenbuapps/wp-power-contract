@@ -84,24 +84,24 @@ final class Init {
 		\register_post_status(
 			'approved',
 			[
-				'label'                     => _x('Approved', 'post status'),
+				'label'                     => _x('Approved', 'post status', 'power_contract'),
 				'public'                    => true,
 				'exclude_from_search'       => false,
 				'show_in_admin_all_list'    => true,
 				'show_in_admin_status_list' => true,
-				'label_count'               => _n_noop('Approved <span class="count">(%s)</span>', 'Approved <span class="count">(%s)</span>'),
+				'label_count'               => _n_noop('Approved <span class="count">(%s)</span>', 'Approved <span class="count">(%s)</span>', 'power_contract'),
 			]
 			);
 
 		\register_post_status(
 				'rejected',
 				[
-					'label'                     => _x('Rejected', 'post status'),
+					'label'                     => _x('Rejected', 'post status', 'power_contract'),
 					'public'                    => true,
 					'exclude_from_search'       => false,
 					'show_in_admin_all_list'    => true,
 					'show_in_admin_status_list' => true,
-					'label_count'               => _n_noop('Rejected <span class="count">(%s)</span>', 'Rejected <span class="count">(%s)</span>'),
+					'label_count'               => _n_noop('Rejected <span class="count">(%s)</span>', 'Rejected <span class="count">(%s)</span>', 'power_contract'),
 				]
 			);
 
@@ -235,8 +235,8 @@ final class Init {
 		<div class="misc-pub-section">
 			<div id="minor-publishing-actions">
 				<div id="save-action">
-					<a href="<?php echo esc_url( $reject_url ); ?>" class="button <?php echo esc_attr( $reject_button_class ); ?>">Reject</a>
-					<a href="<?php echo esc_url( $approve_url ); ?>" class="button <?php echo esc_attr( $approve_button_class ); ?>">Approve</a>
+					<a href="<?php echo esc_url( $reject_url ); ?>" class="button <?php echo esc_attr( $reject_button_class ); ?>"><?php esc_html_e( 'Reject', 'power_contract' ); ?></a>
+					<a href="<?php echo esc_url( $approve_url ); ?>" class="button <?php echo esc_attr( $approve_button_class ); ?>"><?php esc_html_e( 'Approve', 'power_contract' ); ?></a>
 				</div>
 			</div>
 		</div>
@@ -343,11 +343,18 @@ final class Init {
 				default => 'bg-[#f8dda7] text-[#573b00]',
 			};
 
+			$label = match ($post_status) {
+				'pending' => \__('pending', 'power_contract'),
+				'approved' => \__('approved', 'power_contract'),
+				'rejected' => \__('rejected', 'power_contract'),
+				default => $post_status,
+			};
+
 			printf(
 			/*html*/'<mark class="%1$s px-2" style="%2$s"><span>%3$s</span></mark>',
 			$class,
 			'display: inline-flex;line-height: 2.5em;border-radius: 4px;border-bottom: 1px solid rgba(0,0,0,.05);margin: -.25em 0;cursor: inherit !important;white-space: nowrap;max-width: 100%;text-decoration: none;word-wrap: break-word;font-size: 13px;',
-			$post_status,
+			\esc_html( (string) $label ),
 			);
 		}
 
