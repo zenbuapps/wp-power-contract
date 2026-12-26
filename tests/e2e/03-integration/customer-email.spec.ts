@@ -35,12 +35,14 @@ function watchErrors(page: Page): string[] {
 
 async function openEmailTab(page: Page) {
   await page.goto(SETTINGS_URL)
+  // Shoelace 由 CDN 按需載入：分頁元件註冊並完成首次渲染後點擊才有作用，表單元件註冊後才有 value / checked
+  await page.evaluate(async () => {
+    const tags = ['sl-tab-group', 'sl-tab', 'sl-tab-panel', 'sl-checkbox', 'sl-input', 'sl-textarea']
+    await Promise.all(tags.map((t) => customElements.whenDefined(t)))
+    await (document.querySelector('sl-tab-group') as HTMLElement & { updateComplete: Promise<boolean> }).updateComplete
+  })
   await page.locator('sl-tab[panel="email"]').click()
   await expect(page.locator('sl-checkbox[name*="customer_email_signed_enabled"]')).toBeVisible()
-  // Shoelace 由 CDN 按需載入，元件註冊完成後才有 value / checked
-  await page.evaluate(() =>
-    Promise.all(['sl-checkbox', 'sl-input', 'sl-textarea'].map((t) => customElements.whenDefined(t))),
-  )
 }
 
 async function saveSettings(page: Page) {
