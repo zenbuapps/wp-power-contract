@@ -396,6 +396,10 @@ msgstr ""
 msgid "Contract Amount"
 msgstr ""
 
+#: inc/classes/Utils/Base.php
+msgid "未驗證的訂單編號"
+msgstr ""
+
 #: inc/classes/Utils/Base.php:38
 #: release/power-contract/power-contract/inc/classes/Utils/Base.php:38
 msgid "User Address"

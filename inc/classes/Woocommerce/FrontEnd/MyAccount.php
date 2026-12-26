@@ -8,6 +8,7 @@ declare(strict_types=1);
 namespace J7\PowerContract\Woocommerce\FrontEnd;
 
 use J7\PowerContract\Resources\Contract\Init as Contract;
+use J7\PowerContract\Resources\Contract\Utils as ContractUtils;
 use J7\PowerContract\Plugin;
 use J7\WpUtils\Classes\General;
 
@@ -57,6 +58,7 @@ final class MyAccount {
 				'meta_value'  => (string) $order_id,
 			]
 			);
+		$contracts = ContractUtils::filter_by_order_id( $contracts, (int) $order_id );
 
 		if (empty($contracts)) {
 			return;
