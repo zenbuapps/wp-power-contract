@@ -43,7 +43,7 @@ final class Bootstrap {
 
 	/**
 	 * 載入外掛自帶的翻譯
-	 * PluginTrait 傳入的是絕對路徑，但 load_plugin_textdomain 需要相對於外掛目錄的路徑，WordPress 6.7 以前會因此載入不到
+	 * PluginTrait 載入的 text domain 是 power-contract，本外掛的字串使用 power_contract，所以要自行載入
 	 *
 	 * @return void
 	 */
