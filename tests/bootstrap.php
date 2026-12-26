@@ -49,10 +49,19 @@ function _power_contract_manually_load_plugin(): void {
 		echo "警告：Powerhouse 不存在於 {$powerhouse_path}\n";
 	}
 
-	// WooCommerce 為選用：設定環境變數 PCT_TEST_WC=1 才載入，兩種情況都要能通過測試
+	// WooCommerce 為選用：PCT_TEST_WC=1 才載入，再加上 PCT_TEST_HPOS=1 則使用 HPOS 訂單儲存
 	if ( getenv( 'PCT_TEST_WC' ) ) {
 		require_once WP_PLUGIN_DIR . '/woocommerce/woocommerce.php';
-		tests_add_filter( 'setup_theme', [ 'WC_Install', 'install' ] );
+		tests_add_filter(
+			'setup_theme',
+			static function (): void {
+				update_option( 'woocommerce_custom_orders_table_enabled', getenv( 'PCT_TEST_HPOS' ) ? 'yes' : 'no' );
+				WC_Install::install();
+				// 重新載入角色，才會有 WooCommerce 新增的權限
+				$GLOBALS['wp_roles'] = null; // phpcs:ignore
+				wp_roles();
+			}
+		);
 	}
 
 	// 2. 載入 Power Contract plugin

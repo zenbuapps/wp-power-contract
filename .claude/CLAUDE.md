@@ -54,7 +54,9 @@ J7\PowerContract\
 │   ├── Recipient                   # 決定客人收件 email 的來源
 │   └── RateLimiter                 # 公開表單觸發寄信的頻率上限
 ├── Shortcodes\Shortcodes           # 5 個 shortcode 註冊 & 渲染
-├── Utils\Base                      # i18n & 基礎工具
+├── Utils\
+│   ├── Base                        # i18n & 基礎工具
+│   └── OrderAccess                 # 判斷瀏覽者能不能使用訂單資料、產生簽署連結
 └── Woocommerce\
     ├── Admin\Orders                # 訂單列表合約欄位（HPOS 相容）
     └── FrontEnd\

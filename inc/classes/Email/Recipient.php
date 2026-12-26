@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace J7\PowerContract\Email;
 
 use J7\PowerContract\Resources\ContractTemplate\Init as ContractTemplate;
+use J7\PowerContract\Utils\OrderAccess;
 
 if (class_exists('J7\PowerContract\Email\Recipient')) {
 	return;
@@ -17,7 +18,7 @@ if (class_exists('J7\PowerContract\Email\Recipient')) {
  * Class Recipient
  *
  * 優先順序（越能證明身分的越前面）：
- * 1. order   關聯訂單的帳單 email，簽署者必須能證明訂單是自己的（訂單的登入客人，或帶有正確的 order key）
+ * 1. order   關聯訂單的帳單 email，簽署時已由 OrderAccess 確認過才會關聯訂單
  * 2. account 簽署當下登入帳號的 email
  * 3. form    合約模板裡 [pct_input name="user_email"] 欄位填寫的 email
  * 都沒有就不寄。
@@ -37,12 +38,11 @@ abstract class Recipient {
 	/**
 	 * 簽署當下決定收件來源
 	 *
-	 * @param array<string, mixed> $meta_data 已過濾的表單資料
+	 * @param array<string, mixed> $meta_data 要存進合約的資料，_order_id 必須是伺服器驗證過的訂單
 	 * @param int                  $user_id 目前登入的用戶 ID，訪客為 0
-	 * @param string               $order_key 表單帶來的訂單 key
 	 * @return string 要存進 meta 的收件來源
 	 */
-	public static function detect_source( array $meta_data, int $user_id, string $order_key ): string {
+	public static function detect_source( array $meta_data, int $user_id ): string {
 		$template_id = self::to_int( $meta_data['contract_template_id'] ?? 0 );
 		$template    = $template_id ? \get_post( $template_id ) : null;
 
@@ -52,7 +52,7 @@ abstract class Recipient {
 		}
 
 		$source = 'none';
-		if (self::owns_order( self::to_int( $meta_data['_order_id'] ?? 0 ), $user_id, $order_key )) {
+		if (OrderAccess::get_order( $meta_data['_order_id'] ?? 0 )) {
 			$source = 'order';
 		} elseif ($user_id) {
 			$source = "account:{$user_id}";
@@ -121,7 +121,7 @@ abstract class Recipient {
 	private static function get_email_by_source( string $source, int $order_id, mixed $form_email ): string {
 		$email = '';
 		if ('order' === $source) {
-			$order = self::get_order( $order_id );
+			$order = OrderAccess::get_order( $order_id );
 			$email = $order ? $order->get_billing_email() : '';
 		} elseif (\str_starts_with( $source, 'account:' )) {
 			$user  = \get_userdata( (int) \substr( $source, 8 ) );
@@ -132,39 +132,6 @@ abstract class Recipient {
 
 		// is_email 不接受逗號與換行，不會變成一次寄給多人
 		return (string) \is_email( $email );
-	}
-
-	/**
-	 * 取得訂單，沒有 WooCommerce 時回傳 null
-	 *
-	 * @param int $order_id 訂單 ID
-	 * @return \WC_Order|null
-	 */
-	public static function get_order( int $order_id ): ?\WC_Order {
-		if (!$order_id || !\function_exists( 'wc_get_order' )) {
-			return null;
-		}
-		$order = \wc_get_order( $order_id );
-		return $order instanceof \WC_Order ? $order : null;
-	}
-
-	/**
-	 * 簽署者是否能證明訂單是自己的，避免隨便填一個訂單編號就寄信給別人
-	 *
-	 * @param int    $order_id 訂單 ID
-	 * @param int    $user_id 目前登入的用戶 ID
-	 * @param string $order_key 訂單 key
-	 * @return bool
-	 */
-	public static function owns_order( int $order_id, int $user_id, string $order_key ): bool {
-		$order = self::get_order( $order_id );
-		if (!$order) {
-			return false;
-		}
-		if ($user_id && $order->get_customer_id() === $user_id) {
-			return true;
-		}
-		return '' !== $order_key && \hash_equals( $order->get_order_key(), $order_key );
 	}
 
 	/**

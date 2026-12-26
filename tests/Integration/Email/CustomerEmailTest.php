@@ -527,6 +527,12 @@ class CustomerEmailTest extends TestCase {
 		$this->assertSame( 'billing@example.com', $mail['to'] );
 		$this->assertStringContainsString( esc_url( $order->get_view_order_url() ), $mail['message'] );
 		$this->assertStringNotContainsString( $order->get_order_key(), $mail['message'] );
+
+		// 退回信的重新簽署連結帶有訂單 key，重簽後仍會關聯同一張訂單
+		$this->set_status( $this->contract_ids()[0], 'rejected' );
+		$rejected = $this->customer_mails()[1]['message'];
+		$this->assertStringContainsString( 'order_id=' . $order->get_id(), $rejected );
+		$this->assertStringContainsString( 'key=' . $order->get_order_key(), $rejected );
 	}
 
 	/**

@@ -12,6 +12,7 @@ use J7\PowerContract\Admin\SettingsDTO;
 use J7\PowerContract\Plugin;
 use J7\PowerContract\Resources\Contract\Init as Contract;
 use J7\PowerContract\Resources\ContractTemplate\Init as ContractTemplate;
+use J7\PowerContract\Utils\OrderAccess;
 
 if (class_exists('J7\PowerContract\Email\CustomerEmail')) {
 	return;
@@ -186,7 +187,8 @@ final class CustomerEmail {
 
 	/**
 	 * 信中的按鈕連結
-	 * 不提供合約內容或截圖的連結：訂單頁需要登入且只有本人能看，重新簽署頁是空白模板
+	 * 不提供合約內容或截圖的連結：訂單頁需要登入且只有本人能看；
+	 * 重新簽署頁是空白模板，寄給訂單的帳單 email 時帶有訂單 key，以便自動填入與關聯同一張訂單
 	 *
 	 * @param string        $type 信件類型
 	 * @param int           $contract_id 合約 ID
@@ -194,16 +196,17 @@ final class CustomerEmail {
 	 * @return array{url: string, label: string}
 	 */
 	private static function get_button( string $type, int $contract_id, ?\WP_Post $template ): array {
+		// 收件人就是訂單的帳單 email 時，才會用到訂單
+		$order_id = 'order' === Recipient::get_source( $contract_id ) ? \get_post_meta( $contract_id, '_order_id', true ) : 0;
+		$order    = OrderAccess::get_order( $order_id );
+
 		if (self::REJECTED === $type && $template && 'publish' === $template->post_status) {
 			return [
-				'url'   => (string) \get_permalink( $template ),
+				'url'   => $order ? OrderAccess::get_signing_url( $template, $order ) : (string) \get_permalink( $template ),
 				'label' => \__( 'Sign again', 'power_contract' ),
 			];
 		}
 
-		$order = 'order' === Recipient::get_source( $contract_id )
-		? Recipient::get_order( (int) \get_post_meta( $contract_id, '_order_id', true ) )
-		: null;
 		if ($order && $order->get_customer_id()) {
 			return [
 				'url'   => $order->get_view_order_url(),

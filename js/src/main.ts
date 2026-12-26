@@ -139,9 +139,9 @@ declare const signature_pad_custom_data: {
 
 						if (orderId) {
 							formData.append('_order_id', orderId)
-							if (orderKey) {
-								formData.append('_order_key', orderKey)
-							}
+						}
+						if (orderKey) {
+							formData.append('_order_key', orderKey)
 						}
 						if (redirect) {
 							formData.append('_redirect', redirect)

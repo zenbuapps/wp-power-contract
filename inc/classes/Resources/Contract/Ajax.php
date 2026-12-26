@@ -7,10 +7,11 @@ declare(strict_types=1);
 
 namespace J7\PowerContract\Resources\Contract;
 
-use J7\PowerContract\Email\Recipient;
 use J7\PowerContract\Plugin;
+use J7\PowerContract\Utils\OrderAccess;
 use J7\WpUtils\Classes\WP;
 use J7\WpUtils\Classes\General;
+use J7\PowerContract\Email\Recipient;
 
 if (class_exists('J7\PowerContract\Resources\Contract\Ajax')) {
 	return;
@@ -50,6 +51,8 @@ final class Ajax {
 		unset( $_POST['action'] );
 		$post_data               = WP::sanitize_text_field_deep( $_POST, false, [ 'screenshot', 'signature' ] );
 		$post_data['client_ip']  = General::get_client_ip();
+		// _pct_ 開頭的 meta 只能由伺服器寫入
+		$post_data = \array_filter( $post_data, static fn( $key ) => !\str_starts_with( (string) $key, '_pct_' ), ARRAY_FILTER_USE_KEY );
 		try {
 			WP::include_required_params( $post_data, [ 'contract_template_id' ] );
 		} catch ( \Exception $e ) {
@@ -61,13 +64,15 @@ final class Ajax {
 			);
 		}
 
-		// 訂單 key 只用來確認訂單是簽署者自己的，不存進合約
-		$order_key = $post_data['_order_key'] ?? '';
-		$order_key = \is_string( $order_key ) ? $order_key : '';
-		unset( $post_data['_order_key'] );
-
-		// _pct_ 開頭的 meta 只能由伺服器寫入
-		$post_data = \array_filter( $post_data, static fn( $key ) => !\str_starts_with( (string) $key, '_pct_' ), ARRAY_FILTER_USE_KEY );
+		// 只有訂單本人或管理者能把合約關聯到訂單。其他情況仍可簽約，編號另外記下來讓管理者自行核對
+		$requested_order_id = \absint( \is_scalar( $post_data['_order_id'] ?? '' ) ? ( $post_data['_order_id'] ?? '' ) : '' );
+		$order              = OrderAccess::get_accessible_order( $requested_order_id, $post_data['_order_key'] ?? null );
+		unset( $post_data['_order_id'], $post_data['_order_key'], $post_data['_unverified_order_id'] );
+		if ( $order ) {
+			$post_data['_order_id'] = $order->get_id();
+		} elseif ( $requested_order_id ) {
+			$post_data['_unverified_order_id'] = $requested_order_id;
+		}
 
 		$user_id   = \get_current_user_id();
 		$user_name = $post_data['user_name'] ?? '未填寫姓名';
@@ -80,13 +85,13 @@ final class Ajax {
 			'meta_data' => $meta_data
 		] = WP::separator($post_data, 'post');
 
-		// 這是公開表單，狀態、作者、文章 ID 等欄位不能由送出者決定，否則可以自行核准或覆寫別人的合約
+		// 這是公開表單，狀態、作者、文章 ID 等欄位由伺服器決定，不接受表單指定
 		$data = \array_intersect_key( $data, \array_flip( [ 'post_title', 'post_content', 'post_excerpt' ] ) );
-
-		$meta_data[ Recipient::META_KEY ] = Recipient::detect_source( $meta_data, $user_id, $order_key );
 
 		$contract_template_name      = \get_the_title( $meta_data['contract_template_id'] );
 		$meta_data['screenshot_url'] = $img_info['url'];
+
+		$meta_data[ Recipient::META_KEY ] = Recipient::detect_source( $meta_data, $user_id );
 
 		$data['meta_input'] = $meta_data;
 		$default_args       = [
@@ -112,9 +117,14 @@ final class Ajax {
 		$redirect     = $args['meta_input']['_redirect'] ?? null;
 		$redirect_url = self::get_redirect_url($order_id, $redirect);
 
-		// 感謝頁網址帶有訂單 key，不能交給只是猜到訂單編號的人；沒有 key 時會顯示不含訂單內容的感謝頁
-		if ( $order_id && ! Recipient::owns_order( $order_id, $user_id, $order_key ) ) {
-			$redirect_url = \remove_query_arg( 'key', $redirect_url );
+		// 訂單未通過驗證時導向通用感謝頁，不論訂單是否存在結果都相同
+		if ( ! $order && $requested_order_id && 'thankyou' === $redirect && \function_exists( 'wc_get_endpoint_url' ) ) {
+			$redirect_url = \add_query_arg(
+				[
+					'is_signed' => 'yes',
+				],
+				\wc_get_endpoint_url( 'order-received', (string) $requested_order_id, \wc_get_checkout_url() )
+				);
 		}
 
 		\wp_send_json_success(
